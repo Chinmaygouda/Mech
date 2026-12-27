@@ -12,6 +12,7 @@ export interface HeroBannerProps {
 interface HeroVideoScene {
   id: string;
   label: string;
+  shortLabel: string;
   src: string;
 }
 
@@ -19,11 +20,13 @@ const HERO_VIDEOS: readonly HeroVideoScene[] = [
   {
     id: '01',
     label: 'Switch Bracket CAD Fixture',
+    shortLabel: 'Bracket CAD',
     src: '/media/video/automotive-bracket-cad-1.mp4',
   },
   {
     id: '02',
     label: 'Crash Sled & Strobe Lab',
+    shortLabel: 'Crash Sled',
     src: '/media/video/automotive-bracket-cad-2.mp4',
   },
 ];
@@ -186,8 +189,8 @@ export function HeroBanner({
             </Link>
           </div>
 
-          {/* Video scene switcher (Bracket CAD & Crash Sled) + Pause/Play */}
-          <div className="flex flex-wrap items-center gap-2 pt-1 text-xs text-[#f4f4f4]/85 sm:gap-2.5 sm:pt-2">
+          {/* Video scene switcher (compact single row on phones, full labels on sm+) */}
+          <div className="flex flex-wrap items-center gap-1.5 pt-0.5 text-[11px] text-[#f4f4f4]/85 sm:gap-2.5 sm:pt-2 sm:text-xs">
             {HERO_VIDEOS.map((scene, idx) => {
               const selected = idx === activeIndex;
               return (
@@ -196,17 +199,19 @@ export function HeroBanner({
                   type="button"
                   onClick={() => handleSelectScene(idx)}
                   aria-current={selected ? 'true' : undefined}
-                  className={`inline-flex min-h-[38px] items-center gap-1.5 rounded-md border px-2.5 py-1.5 backdrop-blur-xs transition-colors touch-manipulation sm:gap-2 sm:px-3 ${
+                  aria-label={scene.label}
+                  className={`inline-flex min-h-[32px] items-center gap-1 rounded-md border px-2 py-1 backdrop-blur-xs transition-colors touch-manipulation sm:min-h-[38px] sm:gap-2 sm:px-3 sm:py-1.5 ${
                     selected
                       ? 'border-[#fcb80b] bg-[#222222]/92 font-semibold text-[#ffffff]'
                       : 'border-white/15 bg-[#222222]/70 font-medium text-[#f4f4f4]/80 hover:border-[#fcb80b]/60 hover:text-[#ffffff]'
                   }`}
                 >
-                  <Film className="h-3.5 w-3.5 shrink-0 text-[#fcb80b]" aria-hidden="true" />
-                  <span className="font-mono text-[11px] font-bold text-[#fcb80b] tabular-nums">
+                  <Film className="hidden h-3.5 w-3.5 shrink-0 text-[#fcb80b] sm:block" aria-hidden="true" />
+                  <span className="font-mono text-[10.5px] font-bold text-[#fcb80b] tabular-nums sm:text-[11px]">
                     {scene.id}
                   </span>
-                  <span>{scene.label}</span>
+                  <span className="sm:hidden">{scene.shortLabel}</span>
+                  <span className="hidden sm:inline">{scene.label}</span>
                 </button>
               );
             })}
@@ -215,7 +220,7 @@ export function HeroBanner({
               type="button"
               onClick={() => setPaused((p) => !p)}
               aria-label={paused ? 'Play hero video' : 'Pause hero video'}
-              className="inline-flex min-h-[38px] items-center gap-1.5 rounded-md border border-white/15 bg-[#222222]/75 px-3 py-1.5 text-xs font-medium text-[#f4f4f4]/85 transition-colors hover:border-[#fcb80b] hover:text-[#fcb80b] touch-manipulation"
+              className="inline-flex min-h-[32px] items-center gap-1 rounded-md border border-white/15 bg-[#222222]/75 px-2.5 py-1 text-[11px] font-medium text-[#f4f4f4]/85 transition-colors hover:border-[#fcb80b] hover:text-[#fcb80b] touch-manipulation sm:min-h-[38px] sm:gap-1.5 sm:px-3 sm:py-1.5 sm:text-xs"
             >
               {paused ? (
                 <>
