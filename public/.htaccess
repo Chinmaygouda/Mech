@@ -1,0 +1,64 @@
+# Mechanic Labs Apache Configuration — Legacy 301 Redirects & SPA Fallback
+Options -MultiViews
+RewriteEngine On
+
+# Force HTTPS in production (skip localhost/local dev)
+RewriteCond %{HTTPS} off
+RewriteCond %{HTTP_HOST} !^localhost [NC]
+RewriteCond %{HTTP_HOST} !^127\.0\.0\.1 [NC]
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+
+# Redirect direct requests to /index.html -> / (guard THE_REQUEST to avoid SPA rewrite loop)
+RewriteCond %{THE_REQUEST} \s/+index\.html[\s?] [NC]
+RewriteRule ^index\.html$ / [R=301,L]
+
+# Legacy WordPress / old site 301 redirects
+RewriteRule ^services-3/?$ /services [R=301,L,NC]
+RewriteRule ^category/our-services/?$ /services [R=301,L,NC]
+RewriteRule ^about-us/$ /about-us [R=301,L,NC]
+
+# Specific legacy .html routes
+RewriteRule ^about(-us)?\.html$ /about-us [R=301,L,NC]
+RewriteRule ^services?\.html$ /services [R=301,L,NC]
+RewriteRule ^products?\.html$ /products [R=301,L,NC]
+RewriteRule ^automated-test-rigs\.html$ /products/automated-test-rigs [R=301,L,NC]
+RewriteRule ^testing-fixtures\.html$ /products/testing-fixtures [R=301,L,NC]
+RewriteRule ^passive-safety-lab\.html$ /products/passive-safety-lab [R=301,L,NC]
+RewriteRule ^special-purpose-machines\.html$ /products/special-purpose-machines [R=301,L,NC]
+RewriteRule ^partners?\.html$ /partners [R=301,L,NC]
+RewriteRule ^sabo\.html$ /partners/sabo [R=301,L,NC]
+RewriteRule ^winsure\.html$ /partners/winsure [R=301,L,NC]
+RewriteRule ^careers?\.html$ /careers [R=301,L,NC]
+RewriteRule ^contact(-us)?\.html$ /contact [R=301,L,NC]
+RewriteRule ^resources?\.html$ /resources [R=301,L,NC]
+RewriteRule ^events?\.html$ /events [R=301,L,NC]
+
+# Catch-all legacy *.html redirect (excluding internal index.html)
+RewriteCond %{THE_REQUEST} \s/+(.+)\.html[\s?] [NC]
+RewriteCond %1 !^index$ [NC]
+RewriteRule ^(.+)\.html$ /$1 [R=301,L,NC]
+
+# Serve existing files, media, and PHP endpoint directly; otherwise fallback to React SPA
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+RewriteRule ^ index.html [L]
+
+# Security & caching headers
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/html "access plus 0 seconds"
+  ExpiresByType application/javascript "access plus 1 year"
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType image/webp "access plus 6 months"
+  ExpiresByType image/png "access plus 6 months"
+  ExpiresByType image/jpeg "access plus 6 months"
+  ExpiresByType application/pdf "access plus 1 month"
+</IfModule>

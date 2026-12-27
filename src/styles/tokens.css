@@ -1,0 +1,48 @@
+/* ==========================================================================
+   Mechanic Labs Design Tokens
+   Strictly built from mechaniclabs.in palette:
+   #fcb80b, #fcb900, #ca9409, #222222, #000000, #333333, #3a3a3a,
+   #ffffff, #f4f4f4, #f1f1f1, #6d6d6d, #777777, #212529
+   (+ WCAG AA contrast companions #111111 and #2c2c2c intermediate steel)
+   ========================================================================== */
+
+:root,
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  --ml-canvas: #222222;
+  --ml-surface: #2c2c2c;
+  --ml-surface-elevated: #333333;
+  --ml-surface-steel: #3a3a3a;
+
+  --ml-ink: #ffffff;
+  --ml-ink-secondary: #f4f4f4;
+  --ml-ink-muted: rgba(244, 244, 244, 0.76);
+
+  --ml-accent: #fcb80b;
+  --ml-accent-bright: #fcb900;
+  --ml-accent-hover: #ca9409;
+  --ml-accent-ink: #111111;
+  --ml-accent-text: #fcb80b;
+
+  --ml-border: rgba(255, 255, 255, 0.12);
+  --ml-border-strong: #3a3a3a;
+
+  --ml-showcase: #000000;
+  --ml-showcase-surface: #222222;
+  --ml-showcase-ink: #ffffff;
+  --ml-showcase-muted: rgba(244, 244, 244, 0.76);
+
+  --ml-nav-bg: rgba(21, 23, 24, 0.96);
+  --ml-nav-border: rgba(255, 255, 255, 0.12);
+  --ml-strip-bg: #000000;
+  --ml-strip-ink: #f4f4f4;
+
+  --ml-grid-minor: rgba(252, 184, 11, 0.032);
+  --ml-grid-major: rgba(255, 255, 255, 0.035);
+  --ml-grain-opacity: 0.032;
+
+  --ml-shimmer-base: #2c2c2c;
+  --ml-shimmer-highlight: #3a3a3a;
+  --ml-shadow-card: 0 12px 32px rgba(0, 0, 0, 0.36);
+}

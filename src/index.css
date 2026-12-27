@@ -1,0 +1,118 @@
+@import "tailwindcss";
+@import "./styles/tokens.css";
+
+@theme {
+  --color-canvas: var(--ml-canvas);
+  --color-surface: var(--ml-surface);
+  --color-surface-elevated: var(--ml-surface-elevated);
+  --color-surface-steel: var(--ml-surface-steel);
+
+  --color-ink: var(--ml-ink);
+  --color-ink-secondary: var(--ml-ink-secondary);
+  --color-ink-muted: var(--ml-ink-muted);
+
+  --color-accent: var(--ml-accent);
+  --color-accent-bright: var(--ml-accent-bright);
+  --color-accent-hover: var(--ml-accent-hover);
+  --color-accent-ink: var(--ml-accent-ink);
+  --color-accent-text: var(--ml-accent-text);
+
+  --color-border: var(--ml-border);
+  --color-border-strong: var(--ml-border-strong);
+
+  --color-showcase: var(--ml-showcase);
+  --color-showcase-surface: var(--ml-showcase-surface);
+  --color-showcase-ink: var(--ml-showcase-ink);
+  --color-showcase-muted: var(--ml-showcase-muted);
+
+  --font-display: "Noto Sans SC", "Open Sans", system-ui, -apple-system, sans-serif;
+  --font-body: "Open Sans", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-body);
+    background-color: var(--ml-canvas);
+    color: var(--ml-ink);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  [id] {
+    scroll-margin-top: 6rem;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--ml-canvas);
+    color: var(--ml-ink);
+    min-height: 100vh;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-display);
+    letter-spacing: -0.015em;
+  }
+
+  a,
+  button,
+  [role="button"],
+  summary,
+  select {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ml-accent);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background-color: #fcb80b;
+    color: #111111;
+  }
+}
+
+/* Precision engineering utilities */
+.glass-nav {
+  background-color: var(--ml-nav-bg);
+  border-bottom: 1px solid var(--ml-nav-border);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--ml-shimmer-base) 0%,
+    var(--ml-shimmer-highlight) 50%,
+    var(--ml-shimmer-base) 100%
+  );
+  background-size: 200% 100%;
+  animation: ml-shimmer 1.5s infinite linear;
+}
+
+@keyframes ml-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton-shimmer {
+    animation: none;
+  }
+}

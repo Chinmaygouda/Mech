@@ -1,0 +1,14 @@
+/node_modules/
+/dist/
+/mech_backup/
+/backups/
+/video/
+/.agents/
+/skills-lock.json
+/GEMINI.md
+/HOLDS.md
+/Mechanic_Labs_Website_Quotation*.pdf
+/Automotive_bracket_CAD_animation_*.mp4
+.env
+.env.*
+*.log

@@ -1,0 +1,546 @@
+{
+  "images": [
+    {
+      "original": "images/a1.jpg",
+      "path": "/media/images/a1.webp",
+      "width": 676,
+      "height": 1200,
+      "bytes": 161942,
+      "alt": "Automated durability and endurance automotive test rig with pneumatic actuators"
+    },
+    {
+      "original": "images/a2.png",
+      "path": "/media/images/a2.webp",
+      "width": 1119,
+      "height": 630,
+      "bytes": 39412,
+      "alt": "Automotive switch testing rig solution with programmable actuators"
+    },
+    {
+      "original": "images/a3.jpg",
+      "path": "/media/images/a3.webp",
+      "width": 1200,
+      "height": 539,
+      "bytes": 81464,
+      "alt": "In-dashboard automotive touchscreen force and tactile testing rig"
+    },
+    {
+      "original": "images/Amphenol_Logo.png",
+      "path": "/media/images/Amphenol_Logo.png",
+      "width": 178,
+      "height": 68,
+      "bytes": 17438,
+      "alt": "Amphenol high-voltage interconnect manufacturer logo"
+    },
+    {
+      "original": "images/Autoliv.png",
+      "path": "/media/images/Autoliv.png",
+      "width": 382,
+      "height": 132,
+      "bytes": 3115,
+      "alt": "Autoliv passive safety automotive supplier logo"
+    },
+    {
+      "original": "images/Cikautxo_logo.jpg",
+      "path": "/media/images/Cikautxo_logo.webp",
+      "width": 201,
+      "height": 201,
+      "bytes": 3262,
+      "alt": "Cikautxo automotive group logo"
+    },
+    {
+      "original": "images/favicon.png",
+      "path": "/media/images/favicon.png",
+      "width": 100,
+      "height": 100,
+      "bytes": 4730,
+      "alt": "Mechanic Labs emblem icon"
+    },
+    {
+      "original": "images/Global_Auto_logo.jpg",
+      "path": "/media/images/Global_Auto_logo.webp",
+      "width": 173,
+      "height": 88,
+      "bytes": 4060,
+      "alt": "Global Automotive Research Centre GARC logo"
+    },
+    {
+      "original": "images/image_sliders/IMG_1.jpg",
+      "path": "/media/images/image_sliders/img_1.webp",
+      "width": 1000,
+      "height": 450,
+      "bytes": 59730,
+      "alt": "Mechanic Labs engineering fixture and test equipment (IMG_1)"
+    },
+    {
+      "original": "images/image_sliders/IMG_10.jpg",
+      "path": "/media/images/image_sliders/img_10.webp",
+      "width": 1000,
+      "height": 750,
+      "bytes": 92364,
+      "alt": "Mechanic Labs engineering fixture and test equipment (IMG_10)"
+    },
+    {
+      "original": "images/image_sliders/IMG_11.jpg",
+      "path": "/media/images/image_sliders/img_11.webp",
+      "width": 1000,
+      "height": 629,
+      "bytes": 27472,
+      "alt": "Mechanic Labs engineering fixture and test equipment (IMG_11)"
+    },
+    {
+      "original": "images/image_sliders/IMG_12.jpg",
+      "path": "/media/images/image_sliders/img_12.webp",
+      "width": 980,
+      "height": 679,
+      "bytes": 78748,
+      "alt": "Mechanic Labs engineering fixture and test equipment (IMG_12)"
+    },
+    {
+      "original": "images/image_sliders/IMG_13.jpg",
+      "path": "/media/images/image_sliders/img_13.webp",
+      "width": 1000,
+      "height": 462,
+      "bytes": 21228,
+      "alt": "Mechanic Labs engineering fixture and test equipment (IMG_13)"
+    },
+    {
+      "original": "images/image_sliders/IMG_14.jpg",
+      "path": "/media/images/image_sliders/img_14.webp",
+      "width": 1000,
+      "height": 750,
+      "bytes": 104876,
+      "alt": "Mechanic Labs engineering fixture and test equipment (IMG_14)"
+    },
+    {
+      "original": "images/image_sliders/IMG_15.jpg",
+      "path": "/media/images/image_sliders/img_15.webp",
+      "width": 1000,
+      "height": 750,
+      "bytes": 116072,
+      "alt": "Mechanic Labs engineering fixture and test equipment (IMG_15)"
+    },
+    {
+      "original": "images/image_sliders/IMG_16.jpg",
+      "path": "/media/images/image_sliders/img_16.webp",
+      "width": 1000,
+      "height": 750,
+      "bytes": 93090,
+      "alt": "Mechanic Labs engineering fixture and test equipment (IMG_16)"
+    },
+    {
+      "original": "images/image_sliders/IMG_17.jpg",
+      "path": "/media/images/image_sliders/img_17.webp",
+      "width": 1000,
+      "height": 750,
+      "bytes": 94110,
+      "alt": "Mechanic Labs engineering fixture and test equipment (IMG_17)"
+    },
+    {
+      "original": "images/image_sliders/IMG_4.jpg",
+      "path": "/media/images/image_sliders/img_4.webp",
+      "width": 1000,
+      "height": 450,
+      "bytes": 59196,
+      "alt": "Mechanic Labs engineering fixture and test equipment (IMG_4)"
+    },
+    {
+      "original": "images/image_sliders/IMG_5.jpg",
+      "path": "/media/images/image_sliders/img_5.webp",
+      "width": 1000,
+      "height": 450,
+      "bytes": 46470,
+      "alt": "Mechanic Labs engineering fixture and test equipment (IMG_5)"
+    },
+    {
+      "original": "images/image_sliders/IMG_6.PNG",
+      "path": "/media/images/image_sliders/img_6.webp",
+      "width": 957,
+      "height": 617,
+      "bytes": 48622,
+      "alt": "Mechanic Labs engineering fixture and test equipment (IMG_6)"
+    },
+    {
+      "original": "images/image_sliders/IMG_7.jpg",
+      "path": "/media/images/image_sliders/img_7.webp",
+      "width": 1000,
+      "height": 750,
+      "bytes": 97570,
+      "alt": "Mechanic Labs engineering fixture and test equipment (IMG_7)"
+    },
+    {
+      "original": "images/image_sliders/IMG_8.jpg",
+      "path": "/media/images/image_sliders/img_8.webp",
+      "width": 1000,
+      "height": 384,
+      "bytes": 38454,
+      "alt": "Mechanic Labs engineering fixture and test equipment (IMG_8)"
+    },
+    {
+      "original": "images/image_sliders/IMG_9.jpg",
+      "path": "/media/images/image_sliders/img_9.webp",
+      "width": 954,
+      "height": 527,
+      "bytes": 46328,
+      "alt": "Mechanic Labs engineering fixture and test equipment (IMG_9)"
+    },
+    {
+      "original": "images/logo.png",
+      "path": "/media/images/logo.png",
+      "width": 302,
+      "height": 90,
+      "bytes": 15556,
+      "alt": "Mechanic Labs logo"
+    },
+    {
+      "original": "images/p1.jpg",
+      "path": "/media/images/p1.webp",
+      "width": 980,
+      "height": 679,
+      "bytes": 85856,
+      "alt": "Full crash test laboratory track and propulsion barrier setup"
+    },
+    {
+      "original": "images/p2.jpg",
+      "path": "/media/images/p2.webp",
+      "width": 1200,
+      "height": 900,
+      "bytes": 123822,
+      "alt": "Crash simulation sled system mounted on precision guidance rails"
+    },
+    {
+      "original": "images/p3-2.png",
+      "path": "/media/images/p3-2.webp",
+      "width": 510,
+      "height": 276,
+      "bytes": 10156,
+      "alt": "SABO linear-motor universal impact launcher for pedestrian and interior testing"
+    },
+    {
+      "original": "images/p4.jpg",
+      "path": "/media/images/p4.webp",
+      "width": 1200,
+      "height": 900,
+      "bytes": 65076,
+      "alt": "Static airbag deployment PYROS laboratory fixture and squib firing enclosure"
+    },
+    {
+      "original": "images/p5.jpg",
+      "path": "/media/images/p5.webp",
+      "width": 1080,
+      "height": 810,
+      "bytes": 118518,
+      "alt": "High-speed flicker-free LED lighting array for crash and airbag imaging"
+    },
+    {
+      "original": "images/proj-1.jpg",
+      "path": "/media/images/proj-1.webp",
+      "width": 518,
+      "height": 391,
+      "bytes": 16094,
+      "alt": "Brick stack parallel squeeze grapple machine attached to material handling unit"
+    },
+    {
+      "original": "images/proj-2.jpg",
+      "path": "/media/images/proj-2.webp",
+      "width": 518,
+      "height": 391,
+      "bytes": 7920,
+      "alt": "Automated stretch-film bundle wrapping machine for pipe bundles"
+    },
+    {
+      "original": "images/s1.jpg",
+      "path": "/media/images/s1.webp",
+      "width": 1200,
+      "height": 900,
+      "bytes": 151276,
+      "alt": "Parallel squeeze grabber machine lifting concrete brick stacks"
+    },
+    {
+      "original": "images/s2.jpg",
+      "path": "/media/images/s2.webp",
+      "width": 1200,
+      "height": 800,
+      "bytes": 23400,
+      "alt": "Reel and drip-pipe bundle stretch-film wrapping special purpose machine"
+    },
+    {
+      "original": "images/sabo/s1.jpg",
+      "path": "/media/images/sabo/s1.webp",
+      "width": 1200,
+      "height": 554,
+      "bytes": 26058,
+      "alt": "SABO full-scale automotive crash test facility propulsion track"
+    },
+    {
+      "original": "images/sabo/s2.jpg",
+      "path": "/media/images/sabo/s2.webp",
+      "width": 1200,
+      "height": 461,
+      "bytes": 51970,
+      "alt": "SABO crash simulation sled test system"
+    },
+    {
+      "original": "images/sabo/s3.jpeg",
+      "path": "/media/images/sabo/s3.webp",
+      "width": 1200,
+      "height": 646,
+      "bytes": 44940,
+      "alt": "SABO electric linear-motor universal launcher"
+    },
+    {
+      "original": "images/sabo/s4.jpg",
+      "path": "/media/images/sabo/s4.webp",
+      "width": 1200,
+      "height": 900,
+      "bytes": 71266,
+      "alt": "SABO PYROS static airbag deployment test system"
+    },
+    {
+      "original": "images/sabo_customers.jpeg",
+      "path": "/media/images/sabo_customers.webp",
+      "width": 1024,
+      "height": 1200,
+      "bytes": 46920,
+      "alt": "SABO Madrid Machinery global automotive and testing customer logos"
+    },
+    {
+      "original": "images/Sabo_Logo.jpg",
+      "path": "/media/images/Sabo_Logo.webp",
+      "width": 272,
+      "height": 84,
+      "bytes": 3936,
+      "alt": "SABO Madrid Machinery logo"
+    },
+    {
+      "original": "images/service-1.jpg",
+      "path": "/media/images/service-1.webp",
+      "width": 518,
+      "height": 391,
+      "bytes": 28162,
+      "alt": "3D mechanical CAD design and manufacturing assembly model"
+    },
+    {
+      "original": "images/service-2.jpg",
+      "path": "/media/images/service-2.webp",
+      "width": 518,
+      "height": 391,
+      "bytes": 30150,
+      "alt": "Automotive testing engineering support and laboratory equipment setup"
+    },
+    {
+      "original": "images/service-3.jpg",
+      "path": "/media/images/service-3.webp",
+      "width": 518,
+      "height": 391,
+      "bytes": 16348,
+      "alt": "Automated test rig maintenance and sensor calibration service"
+    },
+    {
+      "original": "images/service_image_new.jpeg",
+      "path": "/media/images/service_image_new.webp",
+      "width": 1200,
+      "height": 539,
+      "bytes": 55140,
+      "alt": "Preventive and predictive annual maintenance service on automated industrial machinery"
+    },
+    {
+      "original": "images/SGS_logo.png",
+      "path": "/media/images/SGS_logo.png",
+      "width": 195,
+      "height": 111,
+      "bytes": 9722,
+      "alt": "SGS testing and inspection company logo"
+    },
+    {
+      "original": "images/slider-1.jpg",
+      "path": "/media/images/slider-1.jpg",
+      "width": 1400,
+      "height": 875,
+      "bytes": 136649,
+      "alt": "Mechanic Labs automotive testing laboratory engineering workstation"
+    },
+    {
+      "original": "images/slider-2.jpg",
+      "path": "/media/images/slider-2.jpg",
+      "width": 1400,
+      "height": 875,
+      "bytes": 101952,
+      "alt": "Precision mechanical testing setup engineered by Mechanic Labs"
+    },
+    {
+      "original": "images/t1.jpg",
+      "path": "/media/images/t1.webp",
+      "width": 1156,
+      "height": 542,
+      "bytes": 65546,
+      "alt": "Custom aluminum and steel vibration test fixture mounted on shaker table"
+    },
+    {
+      "original": "images/t2.jpg",
+      "path": "/media/images/t2.webp",
+      "width": 750,
+      "height": 422,
+      "bytes": 63254,
+      "alt": "Precision automotive part holding and checking fixture"
+    },
+    {
+      "original": "images/t3-1.jpeg",
+      "path": "/media/images/t3-1.webp",
+      "width": 1200,
+      "height": 960,
+      "bytes": 80856,
+      "alt": "Static airbag deployment lab fixture accessories including checkerboard and laser alignment"
+    },
+    {
+      "original": "images/test-1.jpg",
+      "path": "/media/images/test-1.webp",
+      "width": 225,
+      "height": 225,
+      "bytes": 2548,
+      "alt": "Parekh Manufacturing Industries logo"
+    },
+    {
+      "original": "images/test-2.jpg",
+      "path": "/media/images/test-2.webp",
+      "width": 225,
+      "height": 225,
+      "bytes": 3810,
+      "alt": "Anjaniputra Pipe Industries logo"
+    },
+    {
+      "original": "images/test-3.jpg",
+      "path": "/media/images/test-3.webp",
+      "width": 225,
+      "height": 225,
+      "bytes": 4364,
+      "alt": "Guru Krupa Products logo"
+    },
+    {
+      "original": "images/why_choose_us.png",
+      "path": "/media/images/why_choose_us.webp",
+      "width": 576,
+      "height": 433,
+      "bytes": 39328,
+      "alt": "Mechanic Labs automotive testing engineering capability graphic"
+    },
+    {
+      "original": "images/winsure/w1.jpg",
+      "path": "/media/images/winsure/w1.webp",
+      "width": 353,
+      "height": 356,
+      "bytes": 9196,
+      "alt": "Winsure WS-200W-III high-speed static airbag deployment LED light"
+    },
+    {
+      "original": "images/winsure/w2.jpg",
+      "path": "/media/images/winsure/w2.webp",
+      "width": 356,
+      "height": 356,
+      "bytes": 10130,
+      "alt": "Winsure WS-240W high-temperature LED lighting unit"
+    },
+    {
+      "original": "images/winsure/w3.jpg",
+      "path": "/media/images/winsure/w3.webp",
+      "width": 356,
+      "height": 356,
+      "bytes": 10188,
+      "alt": "Winsure WS-500 and WS-SE-500W high-temperature LED lighting unit"
+    },
+    {
+      "original": "images/winsure/w4.jpg",
+      "path": "/media/images/winsure/w4.webp",
+      "width": 352,
+      "height": 353,
+      "bytes": 14714,
+      "alt": "Winsure WS-1000 and WS-3000 high-speed LED lighting system"
+    },
+    {
+      "original": "images/winsure/w5.jpg",
+      "path": "/media/images/winsure/w5.webp",
+      "width": 360,
+      "height": 356,
+      "bytes": 15754,
+      "alt": "Winsure WS-1600W high-speed LED lighting module"
+    },
+    {
+      "original": "images/winsure/w6.jpg",
+      "path": "/media/images/winsure/w6.webp",
+      "width": 353,
+      "height": 356,
+      "bytes": 7130,
+      "alt": "Winsure WS-CL-100W A and B on-board LED light module"
+    },
+    {
+      "original": "images/winsure/w7.png",
+      "path": "/media/images/winsure/w7.webp",
+      "width": 314,
+      "height": 273,
+      "bytes": 5106,
+      "alt": "Winsure power supply and 48V 6AH battery unit"
+    },
+    {
+      "original": "images/winsure_customers.jpg",
+      "path": "/media/images/winsure_customers.webp",
+      "width": 848,
+      "height": 1200,
+      "bytes": 75792,
+      "alt": "Winsure Optical Sciences customer list and India contact information"
+    },
+    {
+      "original": "images/Winsure_Logo.jpg",
+      "path": "/media/images/Winsure_Logo.webp",
+      "width": 1200,
+      "height": 249,
+      "bytes": 11848,
+      "alt": "Winsure Optical Sciences logo"
+    },
+    {
+      "original": "images/zfrane.png",
+      "path": "/media/images/zfrane.png",
+      "width": 200,
+      "height": 200,
+      "bytes": 5533,
+      "alt": "ZF Rane automotive supplier logo"
+    }
+  ],
+  "pdfs": [
+    {
+      "path": "/media/pdf/sabo-crash-simulation-system.pdf",
+      "bytes": 821102
+    },
+    {
+      "path": "/media/pdf/sabo-crash-test-facilities.pdf",
+      "bytes": 652582
+    },
+    {
+      "path": "/media/pdf/sabo-electric-launcher.pdf",
+      "bytes": 699605
+    },
+    {
+      "path": "/media/pdf/sabo-pyros-adts.pdf",
+      "bytes": 616338
+    },
+    {
+      "path": "/media/pdf/winsure-ws-1000w-3000w.pdf",
+      "bytes": 5645497
+    },
+    {
+      "path": "/media/pdf/winsure-ws-200w-iii.pdf",
+      "bytes": 2805536
+    },
+    {
+      "path": "/media/pdf/winsure-ws-240w.pdf",
+      "bytes": 2115795
+    },
+    {
+      "path": "/media/pdf/winsure-ws-500w.pdf",
+      "bytes": 3992461
+    },
+    {
+      "path": "/media/pdf/winsure-ws-cl-100a.pdf",
+      "bytes": 1849536
+    }
+  ]
+}
