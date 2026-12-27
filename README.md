@@ -23,7 +23,7 @@ Built around the corporate `mechaniclabs.in` dark steel and amber palette:
 The application implements `24` routed views matching the 8-item primary navigation menu and secondary project/support pages:
 
 ### Primary Menu Routes
-- **`/`**: 16-section Home page (CAD hero video banner, company metrics deck, engineering pillars, 4 product cards, 4 service cards, sectors served, compliance standards, 6-step process grid, 3 case studies + 8 delivered project showcases, why Mechanic Labs, SABO & Winsure partners, interactive 9-quote customer testimonials carousel with 6-logo quick-select bar, workshop & team overview, resources, careers callout, and Pune engineering desk + enquiry form)
+- **`/`**: 16-section Home page (dual-video CAD Bracket & Crash Sled hero banner, company metrics deck, engineering pillars, 4 product cards, 4 service cards, sectors served, compliance standards, 6-step process grid, 3 case studies + 8 delivered project showcases, why Mechanic Labs, SABO & Winsure partners, interactive 9-quote customer testimonials carousel with 6-logo quick-select bar, workshop & team overview, resources, careers callout, and Pune engineering desk + enquiry form)
 - **`/products`**: Products overview catalog
   - `/products/automated-test-rigs`
   - `/products/testing-fixtures`
@@ -67,14 +67,14 @@ The application implements `24` routed views matching the 8-item primary navigat
 │   └── media/
 │       ├── images/                   # 63 compressed WebP/PNG/JPG site, partner & client assets
 │       ├── pdf/                      # 9 SABO & Winsure product brochures
-│       ├── video/                    # 2 local CAD bracket animation MP4 clips
+│       ├── video/                    # 2 local MP4 clips (Bracket CAD & Crash Sled Lab)
 │       └── manifest.json             # Media asset manifest
 └── src/
     ├── App.tsx                       # Route definitions and scroll-to-top / hash manager
     ├── index.css                     # Tailwind CSS v4 import and utility styles
     ├── main.tsx                      # React 19 entry point
     ├── components/
-    │   ├── hero/HeroBanner.tsx       # Home hero banner with looping CAD video + image fallback
+    │   ├── hero/HeroBanner.tsx       # Home hero banner with dual sequential CAD & crash videos + switcher
     │   ├── layout/                   # Navbar (utility bar, dropdowns, mobile drawer) & Footer
     │   ├── shared/                   # PageHero, ContactFormCard, TestimonialCarousel
     │   └── ui/SkeletonImage.tsx      # Aspect-ratio-locked image loader with shimmer & fallback

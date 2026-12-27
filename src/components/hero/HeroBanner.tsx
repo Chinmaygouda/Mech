@@ -1,6 +1,6 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, ShieldCheck } from 'lucide-react';
+import { ArrowRight, Film, Pause, Play, ShieldCheck } from 'lucide-react';
 
 export interface HeroBannerProps {
   headline: string;
@@ -9,13 +9,93 @@ export interface HeroBannerProps {
   secondaryCta: { label: string; to: string };
 }
 
+interface HeroVideoScene {
+  id: string;
+  label: string;
+  src: string;
+}
+
+const HERO_VIDEOS: readonly HeroVideoScene[] = [
+  {
+    id: '01',
+    label: 'Switch Bracket CAD Fixture',
+    src: '/media/video/automotive-bracket-cad-1.mp4',
+  },
+  {
+    id: '02',
+    label: 'Crash Sled & Strobe Lab',
+    src: '/media/video/automotive-bracket-cad-2.mp4',
+  },
+];
+
 export function HeroBanner({
   headline,
   subheading,
   primaryCta,
   secondaryCta,
 }: HeroBannerProps) {
+  const [paused, setPaused] = useState(() =>
+    typeof window !== 'undefined' &&
+    typeof window.matchMedia === 'function' &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+  );
+  const [activeIndex, setActiveIndex] = useState(0);
   const [videoErrored, setVideoErrored] = useState(false);
+  const videoRefs = useRef<(HTMLVideoElement | null)[]>([]);
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return;
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const onChange = (e: MediaQueryListEvent) => setPaused(e.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
+
+  useEffect(() => {
+    if (videoErrored) return;
+
+    videoRefs.current.forEach((video, idx) => {
+      if (!video) return;
+      if (idx === activeIndex) {
+        if (paused) {
+          video.pause();
+        } else {
+          const playPromise = video.play();
+          if (playPromise && typeof playPromise.catch === 'function') {
+            playPromise.catch(() => {
+              // Ignore browser autoplay policy promise rejection; poster/fallback remains visible.
+            });
+          }
+        }
+      } else {
+        video.pause();
+        if (video.currentTime > 0) {
+          video.currentTime = 0;
+        }
+      }
+    });
+  }, [activeIndex, paused, videoErrored]);
+
+  const handleSelectScene = (idx: number) => {
+    const targetVideo = videoRefs.current[idx];
+    if (targetVideo) {
+      targetVideo.currentTime = 0;
+    }
+    setActiveIndex(idx);
+    if (paused) {
+      setPaused(false);
+    }
+  };
+
+  const handleVideoEnded = (endedIdx: number) => {
+    if (paused) return;
+    const nextIdx = (endedIdx + 1) % HERO_VIDEOS.length;
+    const nextVideo = videoRefs.current[nextIdx];
+    if (nextVideo) {
+      nextVideo.currentTime = 0;
+    }
+    setActiveIndex(nextIdx);
+  };
 
   return (
     <section
@@ -32,20 +112,34 @@ export function HeroBanner({
         decoding="async"
       />
 
-      {/* Single silent auto-looping CAD hero video */}
+      {/* Dual silent hero videos (Bracket CAD Fixture + Crash Sled Lab) looping sequentially */}
       {!videoErrored && (
         <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-          <video
-            src="/media/video/automotive-bracket-cad-1.mp4"
-            poster="/media/images/slider-1.jpg"
-            autoPlay
-            loop
-            muted
-            playsInline
-            preload="auto"
-            onError={() => setVideoErrored(true)}
-            className="absolute inset-0 h-full w-full object-cover object-[70%_50%] sm:object-center"
-          />
+          {HERO_VIDEOS.map((scene, idx) => {
+            const isActive = idx === activeIndex;
+            return (
+              <video
+                key={scene.id}
+                ref={(el) => {
+                  videoRefs.current[idx] = el;
+                }}
+                src={scene.src}
+                poster="/media/images/slider-1.jpg"
+                muted
+                playsInline
+                preload={idx === 0 ? 'auto' : 'metadata'}
+                onEnded={() => handleVideoEnded(idx)}
+                onError={() => {
+                  if (idx === activeIndex) {
+                    setVideoErrored(true);
+                  }
+                }}
+                className={`absolute inset-0 h-full w-full object-cover object-[70%_50%] transition-opacity duration-500 sm:object-center ${
+                  isActive ? 'opacity-100' : 'opacity-0'
+                }`}
+              />
+            );
+          })}
         </div>
       )}
 
@@ -90,6 +184,51 @@ export function HeroBanner({
             >
               <span>{secondaryCta.label}</span>
             </Link>
+          </div>
+
+          {/* Video scene switcher (Bracket CAD & Crash Sled) + Pause/Play */}
+          <div className="flex flex-wrap items-center gap-2 pt-1 text-xs text-[#f4f4f4]/85 sm:gap-2.5 sm:pt-2">
+            {HERO_VIDEOS.map((scene, idx) => {
+              const selected = idx === activeIndex;
+              return (
+                <button
+                  key={scene.id}
+                  type="button"
+                  onClick={() => handleSelectScene(idx)}
+                  aria-current={selected ? 'true' : undefined}
+                  className={`inline-flex min-h-[38px] items-center gap-1.5 rounded-md border px-2.5 py-1.5 backdrop-blur-xs transition-colors touch-manipulation sm:gap-2 sm:px-3 ${
+                    selected
+                      ? 'border-[#fcb80b] bg-[#222222]/92 font-semibold text-[#ffffff]'
+                      : 'border-white/15 bg-[#222222]/70 font-medium text-[#f4f4f4]/80 hover:border-[#fcb80b]/60 hover:text-[#ffffff]'
+                  }`}
+                >
+                  <Film className="h-3.5 w-3.5 shrink-0 text-[#fcb80b]" aria-hidden="true" />
+                  <span className="font-mono text-[11px] font-bold text-[#fcb80b] tabular-nums">
+                    {scene.id}
+                  </span>
+                  <span>{scene.label}</span>
+                </button>
+              );
+            })}
+
+            <button
+              type="button"
+              onClick={() => setPaused((p) => !p)}
+              aria-label={paused ? 'Play hero video' : 'Pause hero video'}
+              className="inline-flex min-h-[38px] items-center gap-1.5 rounded-md border border-white/15 bg-[#222222]/75 px-3 py-1.5 text-xs font-medium text-[#f4f4f4]/85 transition-colors hover:border-[#fcb80b] hover:text-[#fcb80b] touch-manipulation"
+            >
+              {paused ? (
+                <>
+                  <Play className="h-3 w-3" aria-hidden="true" />
+                  <span>Play</span>
+                </>
+              ) : (
+                <>
+                  <Pause className="h-3 w-3" aria-hidden="true" />
+                  <span>Pause</span>
+                </>
+              )}
+            </button>
           </div>
         </div>
       </div>
