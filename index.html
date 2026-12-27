@@ -24,6 +24,23 @@
     </script>
   </head>
   <body>
+    <!-- Hidden static form for Netlify Forms build-time detection (supports CAD/PDF attachments) -->
+    <form
+      name="contact"
+      data-netlify="true"
+      netlify-honeypot="website"
+      enctype="multipart/form-data"
+      hidden
+    >
+      <input type="hidden" name="form-name" value="contact" />
+      <input type="text" name="website" />
+      <input type="text" name="fname" />
+      <input type="text" name="company" />
+      <input type="email" name="email" />
+      <input type="tel" name="mobile_num" />
+      <textarea name="message_txt"></textarea>
+      <input type="file" name="attachment" />
+    </form>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

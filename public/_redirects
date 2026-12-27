@@ -1,0 +1,31 @@
+# Legacy WordPress / static HTML 301 redirects
+/services-3                     /services                              301
+/services-3/                    /services                              301
+/category/our-services          /services                              301
+/category/our-services/         /services                              301
+
+/about.html                     /about-us                              301
+/about-us.html                  /about-us                              301
+/service.html                   /services                              301
+/services.html                  /services                              301
+/product.html                   /products                              301
+/products.html                  /products                              301
+/automated-test-rigs.html       /products/automated-test-rigs          301
+/testing-fixtures.html          /products/testing-fixtures             301
+/passive-safety-lab.html        /products/passive-safety-lab           301
+/special-purpose-machines.html  /products/special-purpose-machines     301
+/partner.html                   /partners                              301
+/partners.html                  /partners                              301
+/sabo.html                      /partners/sabo                         301
+/winsure.html                   /partners/winsure                      301
+/career.html                    /careers                               301
+/careers.html                   /careers                               301
+/contact.html                   /contact                               301
+/contact-us.html                /contact                               301
+/resource.html                  /resources                             301
+/resources.html                 /resources                             301
+/event.html                     /events                                301
+/events.html                    /events                                301
+
+# SPA client-side routing fallback (must stay last)
+/*                              /index.html                            200

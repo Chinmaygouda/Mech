@@ -55,12 +55,16 @@ The application implements `24` routed views matching the 8-item primary navigat
 
 ```text
 .
-├── index.html                        # Root HTML entry, Google Fonts & dark theme bootstrap
+├── netlify.toml                      # Netlify build, Node 22 & Netlify Forms env config
+├── .nvmrc                            # Pinned Node 22 LTS version
+├── index.html                        # Root HTML entry, Google Fonts, Netlify form stub & dark theme bootstrap
 ├── package.json                      # Scripts and dependencies
 ├── tsconfig.json                     # Strict TypeScript configuration
 ├── vite.config.ts                    # Vite + Tailwind CSS v4 + manualChunks config
 ├── public/
 │   ├── .htaccess                     # Apache HTTPS force, legacy 301 redirects, SPA fallback & cache rules
+│   ├── _headers                      # Netlify security and asset caching headers
+│   ├── _redirects                    # Netlify legacy 301 redirects & SPA fallback
 │   ├── contactform-request.php       # PHP multipart form handler (<= 10 MB attachment support)
 │   ├── robots.txt                    # Crawler rules & sitemap pointer
 │   ├── sitemap.xml                   # XML sitemap for static routes
@@ -115,8 +119,11 @@ npm run preview
 
 ## Deployment & Contact Form Notes
 
-- **Apache Hosting:** Upload the contents of `dist/` to your web root. `public/.htaccess` is copied into `dist/` automatically during build to handle HTTPS enforcement, legacy `.html`/WordPress 301 redirects, SPA routing fallback to `index.html`, and static asset caching.
-- **Enquiry Form (`ContactFormCard.tsx`):** Posts `multipart/form-data` (fields `fname`, `company`, `email`, `mobile_num`, `message_txt`, honeypot `website`, and optional `attachment` up to `10 MB` for `.pdf`, `.step`, `.stp`, `.iges`, `.igs`, `.dwg`, `.dxf`, `.zip`, Office documents, or images) to `/contactform-request.php`. On static/dev hosts without PHP mail configured, the UI presents validated `mailto:` and WhatsApp fallback buttons automatically.
+- **Netlify Hosting (Recommended):**
+  - Build command: `npm run build` | Publish directory: `dist` | Node version: `22` (configured in `netlify.toml` and `.nvmrc`).
+  - `public/_redirects` and `public/_headers` are copied into `dist/` automatically for SPA deep-link routing (`/* /index.html 200`), legacy `.html`/WordPress `301` redirects, security headers, and static asset caching (compatible with GitHub CI deploys, Netlify CLI, and manual `dist/` Netlify Drop uploads).
+  - **Enquiry Form on Netlify (`ContactFormCard.tsx`):** `netlify.toml` sets `VITE_FORM_TRANSPORT=netlify` and `index.html` registers the static hidden `contact` form schema so Netlify Forms receives submissions and CAD/PDF attachments (`<= 10 MB`) with spam honeypot filtering (`website`). Enable email notifications to `marketing@mechaniclabs.in` under **Site configuration > Notifications > Form submission notifications** in Netlify. Optionally set `VITE_FORM_ACTION_URL` to use an external form endpoint (such as Formspree or Web3Forms).
+- **Apache Hosting:** Upload the contents of `dist/` to your web root. `public/.htaccess` handles HTTPS enforcement, legacy 301 redirects, SPA fallback, and PHP submission to `/contactform-request.php`. On local preview without a live mail transport, `ContactFormCard.tsx` automatically provides validated `mailto:` and WhatsApp fallback buttons.
 
 ## Contact Details Referenced on Site
 

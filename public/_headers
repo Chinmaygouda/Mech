@@ -1,0 +1,23 @@
+# Security headers across all routes
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: strict-origin-when-cross-origin
+
+# HTML entry stays fresh on each deploy
+/index.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+# Fingerprinted Vite JS & CSS bundles
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Local media assets
+/media/images/*
+  Cache-Control: public, max-age=15552000
+
+/media/pdf/*
+  Cache-Control: public, max-age=2592000
+
+/media/video/*
+  Cache-Control: public, max-age=2592000

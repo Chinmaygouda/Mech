@@ -1,0 +1,12 @@
+# Netlify build configuration for Mechanic Labs (React + Vite SPA)
+# SPA routing, legacy 301 redirects, and security/cache headers live in
+# public/_redirects and public/_headers so they apply to both Git builds
+# and manual dist/ uploads via Netlify Drop.
+
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+  VITE_FORM_TRANSPORT = "netlify"

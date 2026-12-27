@@ -54,6 +54,14 @@ export function ContactFormCard({
   const statusId = useId();
   const formRef = useRef<HTMLFormElement | null>(null);
 
+  const hostname = typeof window !== 'undefined' ? window.location.hostname : '';
+  const isLocalHost = hostname === 'localhost' || hostname === '127.0.0.1';
+  const envActionUrl = import.meta.env.VITE_FORM_ACTION_URL?.trim();
+  const useNetlifyForms =
+    !envActionUrl &&
+    (import.meta.env.VITE_FORM_TRANSPORT === 'netlify' || hostname.endsWith('.netlify.app'));
+  const resolvedActionUrl = useNetlifyForms ? '/' : envActionUrl || formActionUrl;
+
   const [values, setValues] = useState<Record<TextFieldName, string>>({
     fname: '',
     company: '',
@@ -162,12 +170,34 @@ export function ContactFormCard({
     setSubmitting(true);
     try {
       const formData = new FormData(e.currentTarget);
-      const res = await fetch(formActionUrl, {
+      if (useNetlifyForms) {
+        formData.set('form-name', 'contact');
+      }
+
+      const res = await fetch(resolvedActionUrl, {
         method: 'POST',
         body: formData,
       });
 
       const contentType = res.headers.get('content-type') ?? '';
+      if (useNetlifyForms && !isLocalHost) {
+        if (res.ok) {
+          setSubmitState('success');
+          setStatusMessage(
+            'Enquiry received. Our Pune engineering team will respond with a fixture or rig approach.',
+          );
+          setValues({ fname: '', company: '', email: '', mobile_num: '', message_txt: '' });
+          setSelectedFile(null);
+          setTouched({});
+          setErrors({});
+          formRef.current?.reset();
+          return;
+        }
+        setSubmitState('error');
+        setStatusMessage('Unable to send enquiry right now. Please try again or use WhatsApp.');
+        return;
+      }
+
       if (res.ok && contentType.includes('application/json')) {
         const json = (await res.json()) as { ok?: boolean; message?: string; error?: string };
         if (json.ok) {
@@ -188,16 +218,15 @@ export function ContactFormCard({
         return;
       }
 
-      // Static preview hosts (Vite/Netlify dev without PHP) will not execute PHP;
-      // provide a clean verified fallback with prefilled mailto and WhatsApp links.
+      // Local dev/preview servers without a live backend fall back cleanly to mailto & WhatsApp.
       setSubmitState('fallback');
       setStatusMessage(
-        'Your enquiry passed validation! On this preview host without a PHP mail server, send directly via email or WhatsApp below.',
+        'Your enquiry passed validation! On this preview host without a mail backend, send directly via email or WhatsApp below.',
       );
     } catch {
       setSubmitState('fallback');
       setStatusMessage(
-        'Direct PHP mail endpoint is offline in preview. Send your enquiry directly via email or WhatsApp below.',
+        'Direct mail transport is offline in preview. Send your enquiry directly via email or WhatsApp below.',
       );
     } finally {
       setSubmitting(false);
@@ -222,14 +251,18 @@ export function ContactFormCard({
 
       <form
         ref={formRef}
+        name={useNetlifyForms ? 'contact' : undefined}
         method="POST"
-        action={formActionUrl}
+        action={resolvedActionUrl}
+        data-netlify={useNetlifyForms ? 'true' : undefined}
+        netlify-honeypot={useNetlifyForms ? 'website' : undefined}
         encType="multipart/form-data"
         noValidate
         aria-labelledby={headingId}
         onSubmit={handleSubmit}
         className="mt-6 space-y-5"
       >
+        {useNetlifyForms && <input type="hidden" name="form-name" value="contact" />}
         {/* Accessible honeypot field */}
         <div className="hidden" aria-hidden="true">
           <label htmlFor={`${headingId}-website`}>Website</label>
