@@ -156,10 +156,10 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 4. Products (4 exact PDF cards) */}
-      <section aria-labelledby="home-products-heading" className="bg-surface py-12 sm:py-16 lg:py-20">
+      {/* 4. Products (Horizontal right-sliding row on mobile, 2x2 / 4-col grid on sm+) */}
+      <section aria-labelledby="home-products-heading" className="bg-surface py-11 sm:py-16 lg:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col justify-between gap-3 border-b border-border pb-5 sm:flex-row sm:items-end sm:gap-4 sm:pb-6">
+          <div className="flex flex-col justify-between gap-2.5 border-b border-border pb-4 sm:flex-row sm:items-end sm:gap-4 sm:pb-6">
             <div>
               <h2
                 id="home-products-heading"
@@ -171,20 +171,26 @@ export function HomePage() {
                 {HOME_DATA.products.subheading}
               </p>
             </div>
-            <Link
-              to="/products"
-              className="inline-flex min-h-[44px] shrink-0 items-center gap-1.5 self-start text-sm font-bold text-accent-text hover:underline sm:self-auto"
-            >
-              <span>Browse all product specs</span>
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
+            <div className="flex items-center justify-between gap-3 sm:block">
+              <Link
+                to="/products"
+                className="inline-flex min-h-[40px] shrink-0 items-center gap-1.5 text-sm font-bold text-accent-text hover:underline sm:min-h-[44px]"
+              >
+                <span>Browse all product specs</span>
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+              <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-ink-muted sm:hidden">
+                <span>Slide</span>
+                <ArrowRight className="h-3 w-3 text-[#fcb80b]" aria-hidden="true" />
+              </span>
+            </div>
           </div>
 
-          <div className="mt-6 grid grid-cols-2 gap-3 sm:mt-8 sm:gap-5 lg:grid-cols-4 lg:gap-6">
+          <div className="-mx-4 mt-5 flex snap-x snap-mandatory gap-3.5 overflow-x-auto px-4 pb-2 [overscroll-behavior-x:contain] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:mt-8 sm:grid sm:grid-cols-2 sm:gap-5 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-4 lg:gap-6">
             {HOME_DATA.products.cards.map((card) => (
               <article
                 key={card.slug}
-                className="group flex min-w-0 flex-col overflow-hidden rounded-2xl border border-border-strong bg-canvas shadow-[var(--ml-shadow-card)] transition-colors hover:border-accent"
+                className="group flex w-[78%] shrink-0 snap-start flex-col overflow-hidden rounded-2xl border border-border-strong bg-canvas shadow-[var(--ml-shadow-card)] transition-colors hover:border-accent sm:w-auto sm:shrink"
               >
                 <div className="relative overflow-hidden border-b border-border bg-[#191919]">
                   <SkeletonImage
@@ -196,19 +202,19 @@ export function HomePage() {
                     className="transition-transform duration-500 group-hover:scale-105"
                   />
                 </div>
-                <div className="flex flex-1 flex-col justify-between p-3.5 sm:p-5">
+                <div className="flex flex-1 flex-col justify-between p-4 sm:p-5">
                   <div>
-                    <h3 className="font-display text-[15px] font-bold leading-snug text-ink sm:text-lg">
+                    <h3 className="font-display text-base font-bold leading-snug text-ink sm:text-lg">
                       {card.title}
                     </h3>
                     <p className="mt-1.5 text-xs leading-relaxed text-ink-muted sm:mt-2 sm:text-sm">
                       {card.description}
                     </p>
                   </div>
-                  <div className="mt-3.5 pt-1 sm:mt-5 sm:pt-2">
+                  <div className="mt-4 pt-1 sm:mt-5 sm:pt-2">
                     <Link
                       to={card.to}
-                      className="inline-flex min-h-[42px] w-full items-center justify-between gap-1.5 rounded-lg bg-accent px-3 py-2 text-xs font-bold text-accent-ink transition-colors hover:bg-accent-hover sm:min-h-[44px] sm:px-4 sm:text-sm"
+                      className="inline-flex min-h-[42px] w-full items-center justify-between gap-1.5 rounded-lg bg-accent px-3.5 py-2 text-xs font-bold text-accent-ink transition-colors hover:bg-accent-hover sm:min-h-[44px] sm:px-4 sm:text-sm"
                     >
                       <span className="truncate">{card.buttonLabel}</span>
                       <ArrowRight className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" aria-hidden="true" />
@@ -311,27 +317,27 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 7. Standards (Dark showcase band across all themes for regulation clarity) */}
+      {/* 7. Standards (Compact 4x2 regulation matrix on mobile, split deck on desktop) */}
       <section
         aria-labelledby="home-standards-heading"
-        className="bg-showcase py-12 text-showcase-ink sm:py-16 lg:py-20"
+        className="bg-showcase py-10 text-showcase-ink sm:py-16 lg:py-20"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
-            <div className="min-w-0 space-y-4 lg:col-span-6">
+          <div className="grid grid-cols-1 gap-5 sm:gap-8 lg:grid-cols-12 lg:items-center">
+            <div className="min-w-0 space-y-2.5 sm:space-y-4 lg:col-span-6">
               <h2
                 id="home-standards-heading"
-                className="font-display text-2xl font-black tracking-tight text-[#ffffff] sm:text-4xl"
+                className="font-display text-xl font-black tracking-tight text-[#ffffff] sm:text-4xl"
               >
                 {HOME_DATA.standards.heading}
               </h2>
-              <p className="text-sm leading-relaxed text-[#f4f4f4]/85 sm:text-base">
+              <p className="text-[13.5px] leading-relaxed text-[#f4f4f4]/85 sm:text-base">
                 {HOME_DATA.standards.copy}
               </p>
-              <div className="pt-1 sm:pt-2">
+              <div className="hidden pt-2 sm:block">
                 <Link
                   to="/partners/sabo"
-                  className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-lg bg-[#fcb80b] px-5 py-2.5 text-sm font-bold text-[#111111] transition-colors hover:bg-[#fcb900] sm:w-auto"
+                  className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-lg bg-[#fcb80b] px-5 py-2.5 text-sm font-bold text-[#111111] transition-colors hover:bg-[#fcb900]"
                 >
                   <span>Explore SABO compliance systems</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -339,15 +345,31 @@ export function HomePage() {
               </div>
             </div>
 
-            <div className="grid min-w-0 grid-cols-2 gap-2.5 sm:grid-cols-4 sm:gap-3 lg:col-span-6">
-              {HOME_DATA.standards.regulations.map((reg) => (
-                <div
-                  key={reg}
-                  className="flex min-h-[62px] items-center justify-center rounded-xl border border-white/15 bg-showcase-surface px-3 py-2.5 text-center font-display text-sm font-black tracking-wide text-[#fcb80b] transition-colors duration-200 hover:border-[#fcb80b]/60 sm:min-h-[72px] sm:px-4 sm:py-3 sm:text-base"
-                >
-                  {reg}
-                </div>
-              ))}
+            <div className="min-w-0 rounded-xl border border-white/10 bg-[#111315]/70 p-2.5 sm:rounded-none sm:border-0 sm:bg-transparent sm:p-0 lg:col-span-6">
+              <div className="mb-2 flex items-center justify-between px-0.5 text-[10.5px] font-semibold tracking-wider text-[#a1a1aa] uppercase sm:hidden">
+                <span>Supported Test Standards</span>
+                <span className="text-[#fcb80b]">8 Frameworks</span>
+              </div>
+              <div className="grid grid-cols-4 gap-1.5 sm:gap-3">
+                {HOME_DATA.standards.regulations.map((reg) => (
+                  <div
+                    key={reg}
+                    className="flex min-h-[40px] items-center justify-center rounded-lg border border-white/15 bg-showcase-surface px-1 py-1.5 text-center font-display text-[11px] font-black tracking-wide text-[#fcb80b] transition-colors duration-200 hover:border-[#fcb80b]/60 sm:min-h-[72px] sm:rounded-xl sm:px-4 sm:py-3 sm:text-base"
+                  >
+                    {reg}
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="sm:hidden">
+              <Link
+                to="/partners/sabo"
+                className="inline-flex min-h-[42px] w-full items-center justify-center gap-2 rounded-lg bg-[#fcb80b] px-4 py-2 text-xs font-bold text-[#111111] transition-colors hover:bg-[#fcb900]"
+              >
+                <span>Explore SABO compliance systems</span>
+                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </Link>
             </div>
           </div>
         </div>
@@ -392,27 +414,33 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 9. Projects ("Our work": 3 Problem->Solution->Result cases + 8 delivered showcases) */}
-      <section aria-labelledby="home-projects-heading" className="border-y border-border bg-surface py-12 sm:py-16 lg:py-20">
+      {/* 9. Projects ("Our work": Horizontal sliding rows on mobile, grids on tablet & desktop) */}
+      <section aria-labelledby="home-projects-heading" className="border-y border-border bg-surface py-11 sm:py-16 lg:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl">
-            <h2
-              id="home-projects-heading"
-              className="font-display text-2xl font-black tracking-tight text-ink sm:text-4xl"
-            >
-              {HOME_DATA.projects.heading}
-            </h2>
-            <p className="mt-2 text-sm text-ink-muted sm:text-base">
-              {HOME_DATA.projects.subheading}
-            </p>
+          <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-end sm:gap-4">
+            <div className="max-w-3xl">
+              <h2
+                id="home-projects-heading"
+                className="font-display text-2xl font-black tracking-tight text-ink sm:text-4xl"
+              >
+                {HOME_DATA.projects.heading}
+              </h2>
+              <p className="mt-1.5 text-sm text-ink-muted sm:mt-2 sm:text-base">
+                {HOME_DATA.projects.subheading}
+              </p>
+            </div>
+            <span className="inline-flex items-center gap-1 self-end text-[11px] font-semibold text-ink-muted sm:hidden">
+              <span>Slide projects</span>
+              <ArrowRight className="h-3 w-3 text-[#fcb80b]" aria-hidden="true" />
+            </span>
           </div>
 
-          {/* 3 PDF Problem -> Solution -> Result cards */}
-          <div className="mt-7 grid grid-cols-1 gap-5 sm:mt-8 lg:grid-cols-3 lg:gap-6">
+          {/* 3 PDF Problem -> Solution -> Result cards (horizontal slide on mobile, 3-col grid on lg+) */}
+          <div className="-mx-4 mt-5 flex snap-x snap-mandatory gap-3.5 overflow-x-auto px-4 pb-2 [overscroll-behavior-x:contain] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:mt-8 sm:grid sm:grid-cols-2 sm:gap-5 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-3 lg:gap-6">
             {HOME_DATA.projects.featuredCases.map((cs) => (
               <article
                 key={cs.id}
-                className="flex min-w-0 flex-col overflow-hidden rounded-2xl border border-border-strong bg-canvas shadow-[var(--ml-shadow-card)] transition-colors duration-200 hover:border-accent"
+                className="flex w-[86%] shrink-0 snap-start flex-col overflow-hidden rounded-2xl border border-border-strong bg-canvas shadow-[var(--ml-shadow-card)] transition-colors duration-200 hover:border-accent sm:w-auto sm:shrink"
               >
                 <div className="relative border-b border-border bg-[#191919]">
                   <SkeletonImage src={cs.image} alt={cs.imageAlt} aspectRatio="16/9" />
@@ -420,28 +448,28 @@ export function HomePage() {
                     {cs.categoryLabel}
                   </span>
                 </div>
-                <div className="flex flex-1 flex-col justify-between p-5 sm:p-6">
-                  <div className="space-y-3">
-                    <h3 className="font-display text-lg font-bold text-ink">{cs.title}</h3>
+                <div className="flex flex-1 flex-col justify-between p-4 sm:p-6">
+                  <div className="space-y-2.5 sm:space-y-3">
+                    <h3 className="font-display text-base font-bold leading-snug text-ink sm:text-lg">{cs.title}</h3>
                     <dl className="divide-y divide-border/70 text-xs leading-relaxed sm:text-sm">
-                      <div className="pb-2.5">
+                      <div className="pb-2 sm:pb-2.5">
                         <dt className="font-bold text-accent-text uppercase">Problem</dt>
                         <dd className="mt-0.5 text-ink-muted">{cs.problem}</dd>
                       </div>
-                      <div className="py-2.5">
+                      <div className="py-2 sm:py-2.5">
                         <dt className="font-bold text-accent-text uppercase">Solution</dt>
                         <dd className="mt-0.5 text-ink-muted">{cs.solution}</dd>
                       </div>
-                      <div className="pt-2.5">
+                      <div className="pt-2 sm:pt-2.5">
                         <dt className="font-bold text-accent-text uppercase">Result</dt>
                         <dd className="mt-0.5 text-ink-muted">{cs.result}</dd>
                       </div>
                     </dl>
                   </div>
-                  <div className="mt-4 border-t border-border pt-3.5 sm:mt-5 sm:pt-4">
+                  <div className="mt-3.5 border-t border-border pt-3 sm:mt-5 sm:pt-4">
                     <Link
                       to={cs.relatedProductTo}
-                      className="inline-flex min-h-[42px] items-center gap-1.5 text-sm font-bold text-accent-text hover:underline"
+                      className="inline-flex min-h-[40px] items-center gap-1.5 text-xs font-bold text-accent-text hover:underline sm:min-h-[42px] sm:text-sm"
                     >
                       <span>View matching product line</span>
                       <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -452,26 +480,32 @@ export function HomePage() {
             ))}
           </div>
 
-          {/* 8 Existing Project Showcases (Horizontal catalog rows on phones, 4-col grid on sm/lg) */}
-          <div className="mt-10 border-t border-border pt-8 sm:mt-14 sm:pt-10">
+          {/* 8 Existing Project Showcases (Horizontal sliding row on mobile, 2/4-col grid on sm+) */}
+          <div className="mt-9 border-t border-border pt-7 sm:mt-14 sm:pt-10">
             <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-center sm:gap-4">
-              <h3 className="font-display text-xl font-bold text-ink sm:text-2xl">
+              <h3 className="font-display text-lg font-bold text-ink sm:text-2xl">
                 Delivered Equipment &amp; Project Showcases
               </h3>
-              <Link
-                to="/products"
-                className="inline-flex min-h-[40px] items-center gap-1.5 self-start text-xs font-bold text-accent-text hover:underline sm:self-auto sm:text-sm"
-              >
-                <span>Explore all categories</span>
-                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-              </Link>
+              <div className="flex items-center justify-between gap-3 sm:block">
+                <Link
+                  to="/products"
+                  className="inline-flex min-h-[38px] items-center gap-1.5 text-xs font-bold text-accent-text hover:underline sm:text-sm"
+                >
+                  <span>Explore all categories</span>
+                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </Link>
+                <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-ink-muted sm:hidden">
+                  <span>Slide</span>
+                  <ArrowRight className="h-3 w-3 text-[#fcb80b]" aria-hidden="true" />
+                </span>
+              </div>
             </div>
 
-            <div className="mt-5 grid grid-cols-2 gap-3 sm:mt-6 sm:gap-5 lg:grid-cols-4">
+            <div className="-mx-4 mt-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-2 [overscroll-behavior-x:contain] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:mt-6 sm:grid sm:grid-cols-2 sm:gap-5 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-4">
               {HOME_DATA.projects.showcaseProjects.map((proj) => (
                 <article
                   key={proj.slug}
-                  className="group flex min-w-0 flex-col overflow-hidden rounded-xl border border-border bg-canvas transition-colors hover:border-accent"
+                  className="group flex w-[68%] shrink-0 snap-start flex-col overflow-hidden rounded-xl border border-border bg-canvas transition-colors hover:border-accent sm:w-auto sm:shrink"
                 >
                   <div className="overflow-hidden border-b border-border bg-[#191919]">
                     <SkeletonImage
@@ -483,19 +517,19 @@ export function HomePage() {
                       className="transition-transform duration-300 group-hover:scale-105"
                     />
                   </div>
-                  <div className="flex min-w-0 flex-1 flex-col justify-between p-3 sm:p-4">
+                  <div className="flex min-w-0 flex-1 flex-col justify-between p-3.5 sm:p-4">
                     <div>
                       <span className="block truncate text-[10.5px] font-semibold text-accent-text sm:text-[11px]">
                         {proj.categoryLabel}
                       </span>
-                      <h4 className="mt-0.5 font-display text-[13.5px] font-bold leading-snug text-ink sm:mt-1 sm:text-base">
+                      <h4 className="mt-0.5 font-display text-sm font-bold leading-snug text-ink sm:mt-1 sm:text-base">
                         {proj.title}
                       </h4>
-                      <p className="mt-1 line-clamp-2 text-[11.5px] leading-relaxed text-ink-muted sm:mt-1.5 sm:line-clamp-3 sm:text-xs">
+                      <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-ink-muted sm:mt-1.5 sm:line-clamp-3">
                         {proj.shortDescription}
                       </p>
                     </div>
-                    <div className="mt-2 sm:mt-3">
+                    <div className="mt-2.5 sm:mt-3">
                       <Link
                         to={`/projects/${proj.slug}`}
                         className="inline-flex min-h-[38px] items-center gap-1.5 text-xs font-bold text-accent-text hover:underline"

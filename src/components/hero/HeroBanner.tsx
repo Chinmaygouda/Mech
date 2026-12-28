@@ -103,7 +103,7 @@ export function HeroBanner({
   return (
     <section
       aria-label="Automotive testing solutions showcase"
-      className="relative isolate flex min-h-[390px] items-center overflow-hidden bg-[#141718] text-[#ffffff] sm:min-h-[460px] lg:min-h-[505px]"
+      className="relative isolate flex min-h-[415px] items-end overflow-hidden bg-[#141718] text-[#ffffff] sm:min-h-[460px] sm:items-center lg:min-h-[505px]"
     >
       {/* Fallback still photograph */}
       <img
@@ -137,7 +137,7 @@ export function HeroBanner({
                     setVideoErrored(true);
                   }
                 }}
-                className={`absolute inset-0 h-full w-full object-cover object-[70%_50%] transition-opacity duration-500 sm:object-center ${
+                className={`absolute inset-0 h-full w-full object-cover object-[58%_22%] transition-opacity duration-500 sm:object-center ${
                   isActive ? 'opacity-100' : 'opacity-0'
                 }`}
               />
@@ -146,46 +146,51 @@ export function HeroBanner({
         </div>
       )}
 
-      {/* Directional readability scrim + bottom dock into telemetry strip */}
+      {/* Readability scrim: bottom-up on phones so upper video frame stays bright & clear; left-to-right on sm+ */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#141718]/94 via-[#141718]/68 to-[#141718]/25 sm:from-[#141718]/88 sm:via-[#141718]/48 sm:to-transparent"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#141718] via-[#141718]/78 via-50% to-[#141718]/5 sm:hidden"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#151718] to-transparent"
+        className="pointer-events-none hidden sm:block sm:absolute sm:inset-0 sm:bg-gradient-to-r sm:from-[#141718]/88 sm:via-[#141718]/48 sm:to-transparent"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#151718] to-transparent sm:h-20"
       />
 
-      <div className="relative z-10 mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 sm:py-11 lg:px-8 lg:py-12">
-        <div className="max-w-2xl space-y-4 sm:space-y-5">
-          <div className="inline-flex flex-wrap items-center gap-2 rounded-full border border-[#fcb80b]/40 bg-[#222222]/90 px-3 py-1.5 text-[11.5px] font-semibold text-[#f4f4f4] backdrop-blur-sm sm:px-3.5 sm:text-xs">
+      <div className="relative z-10 mx-auto w-full max-w-7xl px-4 pt-36 pb-5 sm:px-6 sm:py-11 lg:px-8 lg:py-12">
+        <div className="max-w-2xl space-y-2.5 sm:space-y-5">
+          <div className="hidden sm:inline-flex flex-wrap items-center gap-2 rounded-full border border-[#fcb80b]/40 bg-[#222222]/90 px-3.5 py-1.5 text-xs font-semibold text-[#f4f4f4] backdrop-blur-sm">
             <ShieldCheck className="h-3.5 w-3.5 text-[#fcb80b]" aria-hidden="true" />
             <span>ISO 9001:2015 Certified · Pune, India</span>
           </div>
 
-          <h1 className="font-display text-[1.9rem] font-black leading-[1.1] tracking-tight text-[#ffffff] sm:text-5xl lg:text-[3.35rem]">
+          <h1 className="font-display text-[1.35rem] font-black leading-[1.16] tracking-tight text-[#ffffff] sm:text-5xl sm:leading-[1.12] lg:text-[3.35rem]">
             {headline}
           </h1>
 
-          <p className="max-w-xl text-sm leading-relaxed text-[#f4f4f4]/90 sm:text-lg">
+          <p className="max-w-xl text-[13px] leading-snug text-[#f4f4f4]/90 sm:text-lg sm:leading-relaxed">
             {subheading}
           </p>
 
-          {/* Primary CTAs: clean full-width stack on phones, inline pair on sm+ */}
-          <div className="grid grid-cols-1 gap-2.5 pt-2 sm:flex sm:flex-wrap sm:items-center sm:gap-3.5">
+          {/* Primary CTAs: compact side-by-side pair on phones, relaxed inline buttons on sm+ */}
+          <div className="grid grid-cols-2 gap-2 pt-1 sm:flex sm:flex-wrap sm:items-center sm:gap-3.5 sm:pt-2">
             <Link
               to={primaryCta.to}
-              className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-lg bg-[#fcb80b] px-6 py-3 text-sm font-bold text-[#111111] shadow-lg transition-colors hover:bg-[#fcb900]"
+              className="inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-lg bg-[#fcb80b] px-3 py-2 text-xs font-bold text-[#111111] shadow-lg transition-colors hover:bg-[#fcb900] sm:min-h-[48px] sm:gap-2 sm:px-6 sm:py-3 sm:text-sm"
             >
-              <span>{primaryCta.label}</span>
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              <span className="whitespace-nowrap sm:hidden">Enquire now</span>
+              <span className="hidden sm:inline">{primaryCta.label}</span>
+              <ArrowRight className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" aria-hidden="true" />
             </Link>
 
             <Link
               to={secondaryCta.to}
-              className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-lg border border-white/25 bg-[#222222]/85 px-6 py-3 text-sm font-semibold text-[#ffffff] backdrop-blur-sm transition-colors hover:border-[#fcb80b] hover:text-[#fcb80b]"
+              className="inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-lg border border-white/25 bg-[#222222]/85 px-3 py-2 text-xs font-semibold text-[#ffffff] backdrop-blur-sm transition-colors hover:border-[#fcb80b] hover:text-[#fcb80b] sm:min-h-[48px] sm:px-6 sm:py-3 sm:text-sm"
             >
-              <span>{secondaryCta.label}</span>
+              <span className="whitespace-nowrap">{secondaryCta.label}</span>
             </Link>
           </div>
 
