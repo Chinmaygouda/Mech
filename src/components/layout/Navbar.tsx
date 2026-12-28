@@ -71,7 +71,37 @@ export function Navbar() {
   const [logoFailed, setLogoFailed] = useState(false);
 
   const navRef = useRef<HTMLElement | null>(null);
+  const progressRef = useRef<HTMLDivElement | null>(null);
   const closeButtonRef = useRef<HTMLButtonElement | null>(null);
+
+  // Subtle GPU-composited reading-depth bar along the sticky header bottom
+  useEffect(() => {
+    let rafId = 0;
+
+    const syncProgress = () => {
+      rafId = 0;
+      const bar = progressRef.current;
+      if (!bar) return;
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      const ratio = maxScroll > 0 ? Math.min(Math.max(window.scrollY / maxScroll, 0), 1) : 0;
+      bar.style.transform = `scaleX(${ratio.toFixed(4)})`;
+    };
+
+    const onScroll = () => {
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(syncProgress);
+      }
+    };
+
+    syncProgress();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+    };
+  }, [pathname]);
 
   // Close menus on route navigation
   useEffect(() => {
@@ -319,6 +349,13 @@ export function Navbar() {
             <Menu className="h-5 w-5" aria-hidden="true" />
           </button>
         </div>
+
+        {/* Reading-depth hairline indicator */}
+        <div
+          ref={progressRef}
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] origin-left scale-x-0 bg-gradient-to-r from-[#ca9409] via-[#fcb80b] to-[#ffe066]"
+        />
       </header>
 
       {/* Accessible mobile drawer */}

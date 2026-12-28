@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowRight,
@@ -26,25 +26,62 @@ import { HOME_DATA } from '../data/homeData';
 import { ROUTE_META } from '../data/seoMeta';
 import { SITE_CONFIG } from '../data/siteConfig';
 import { usePageMeta } from '../hooks/usePageMeta';
+import { useCountUpValue, useScrollReveal } from '../hooks/useScrollReveal';
 
 const PILLAR_ICONS = [Compass, Cog, Cpu] as const;
 const METRIC_ICONS = [Clock, CheckCircle2, ShieldCheck, Building2] as const;
 const SERVICE_ICONS = [Compass, Wrench, ClipboardCheck, Award] as const;
 const SECTOR_ICONS = [Building2, Layers, ShieldCheck, Compass, Cog] as const;
 
+function TelemetryValue({ metric, active }: { metric: string; active: boolean }) {
+  const animated = useCountUpValue(metric, active);
+  return <>{animated}</>;
+}
+
 export function HomePage() {
   usePageMeta(ROUTE_META['/']);
 
+  const pageRef = useRef<HTMLDivElement | null>(null);
+  const metricsRef = useRef<HTMLElement | null>(null);
+  const [metricsVisible, setMetricsVisible] = useState(false);
   const [showAllQuotes, setShowAllQuotes] = useState(true);
   const [selectedClientId, setSelectedClientId] = useState<string | null>('autoliv');
   const [clientSelectKey, setClientSelectKey] = useState(0);
+
+  useScrollReveal(pageRef);
+
+  useEffect(() => {
+    const el = metricsRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') {
+      setMetricsVisible(true);
+      return;
+    }
+
+    if (el.getBoundingClientRect().top <= window.innerHeight * 0.96) {
+      setMetricsVisible(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setMetricsVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.2 },
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   const displayedTestimonials = showAllQuotes
     ? HOME_DATA.customers.allTestimonials
     : HOME_DATA.customers.featuredQuotes;
 
   return (
-    <div className="overflow-x-clip">
+    <div ref={pageRef} className="overflow-x-clip">
       {/* 1. Top Banner */}
       <HeroBanner
         headline={HOME_DATA.hero.headline}
@@ -55,6 +92,7 @@ export function HomePage() {
 
       {/* 2. Key Numbers Telemetry Deck */}
       <section
+        ref={metricsRef}
         aria-label="Key company metrics"
         className="border-y border-white/10 bg-[#151718] py-4 sm:py-5"
       >
@@ -65,11 +103,13 @@ export function HomePage() {
             return (
               <article
                 key={item.id}
-                className="group relative flex min-w-0 flex-col justify-between overflow-hidden rounded-xl border border-white/10 bg-[#202325] p-3.5 transition-colors hover:border-[#fcb80b]/60 hover:bg-[#24272a] sm:p-5"
+                data-stagger
+                data-stagger-index={idx}
+                className="group relative flex min-w-0 flex-col justify-between overflow-hidden rounded-xl border border-white/10 bg-[#202325] p-3.5 transition-all duration-300 hover:-translate-y-0.5 hover:border-[#fcb80b]/60 hover:bg-[#24272a] sm:p-5"
               >
                 <span
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-[#fcb80b] via-[#fcb80b]/45 to-transparent opacity-65 transition-opacity duration-200 group-hover:opacity-100"
+                  className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-[#fcb80b] via-[#fcb80b]/45 to-transparent opacity-65 transition-opacity duration-300 group-hover:opacity-100"
                 />
 
                 <div className="flex items-start justify-between gap-1.5 sm:gap-2.5">
@@ -80,10 +120,10 @@ export function HomePage() {
                         : 'text-2xl sm:text-3xl xl:text-[34px]'
                     }`}
                   >
-                    {item.metric}
+                    <TelemetryValue metric={item.metric} active={metricsVisible} />
                   </div>
 
-                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-[#16181a] text-[#fcb80b] transition-colors duration-200 group-hover:border-[#fcb80b]/50 group-hover:bg-[#fcb80b]/15 sm:h-9 sm:w-9">
+                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-[#16181a] text-[#fcb80b] transition-all duration-300 group-hover:scale-110 group-hover:border-[#fcb80b]/50 group-hover:bg-[#fcb80b]/15 sm:h-9 sm:w-9">
                     <Icon className="h-3.5 w-3.5 sm:h-[18px] sm:w-[18px]" aria-hidden="true" />
                   </span>
                 </div>
@@ -102,7 +142,7 @@ export function HomePage() {
       <section aria-labelledby="home-about-heading" className="bg-canvas py-12 sm:py-16 lg:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start lg:gap-10">
-            <div className="min-w-0 space-y-4 sm:space-y-5 lg:col-span-5">
+            <div data-reveal className="min-w-0 space-y-4 sm:space-y-5 lg:col-span-5">
               <h2
                 id="home-about-heading"
                 className="font-display text-2xl font-black tracking-tight text-ink sm:text-4xl"
@@ -115,10 +155,10 @@ export function HomePage() {
               <div className="pt-1">
                 <Link
                   to={HOME_DATA.about.cta.to}
-                  className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-lg bg-accent px-5 py-2.5 text-sm font-bold text-accent-ink transition-colors hover:bg-accent-hover sm:w-auto"
+                  className="group inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-lg bg-accent px-5 py-2.5 text-sm font-bold text-accent-ink transition-all duration-200 hover:bg-accent-hover active:scale-[0.98] sm:w-auto"
                 >
                   <span>{HOME_DATA.about.cta.label}</span>
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
                 </Link>
               </div>
             </div>
@@ -131,10 +171,12 @@ export function HomePage() {
                   return (
                     <div
                       key={pillar.title}
-                      className={`group min-w-0 rounded-2xl border border-border-strong bg-surface p-4 shadow-[var(--ml-shadow-card)] transition-colors hover:border-accent sm:p-5 ${spanLast}`}
+                      data-stagger
+                      data-stagger-index={idx}
+                      className={`group min-w-0 rounded-2xl border border-border-strong bg-surface p-4 shadow-[var(--ml-shadow-card)] transition-all duration-300 hover:-translate-y-1 hover:border-accent sm:p-5 ${spanLast}`}
                     >
                       <div className="flex items-center justify-between">
-                        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-accent text-accent-ink sm:h-11 sm:w-11">
+                        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-accent text-accent-ink transition-transform duration-300 group-hover:scale-110 sm:h-11 sm:w-11">
                           <Icon className="h-5 w-5" aria-hidden="true" />
                         </div>
                         <span className="font-mono text-xs font-bold text-ink-muted tabular-nums">
@@ -159,7 +201,7 @@ export function HomePage() {
       {/* 4. Products (Horizontal right-sliding row on mobile, 2x2 / 4-col grid on sm+) */}
       <section aria-labelledby="home-products-heading" className="bg-surface py-11 sm:py-16 lg:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col justify-between gap-2.5 border-b border-border pb-4 sm:flex-row sm:items-end sm:gap-4 sm:pb-6">
+          <div data-reveal className="flex flex-col justify-between gap-2.5 border-b border-border pb-4 sm:flex-row sm:items-end sm:gap-4 sm:pb-6">
             <div>
               <h2
                 id="home-products-heading"
@@ -174,23 +216,23 @@ export function HomePage() {
             <div className="flex items-center justify-between gap-3 sm:block">
               <Link
                 to="/products"
-                className="inline-flex min-h-[40px] shrink-0 items-center gap-1.5 text-sm font-bold text-accent-text hover:underline sm:min-h-[44px]"
+                className="group inline-flex min-h-[40px] shrink-0 items-center gap-1.5 text-sm font-bold text-accent-text hover:underline sm:min-h-[44px]"
               >
                 <span>Browse all product specs</span>
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
               </Link>
               <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-ink-muted sm:hidden">
                 <span>Slide</span>
-                <ArrowRight className="h-3 w-3 text-[#fcb80b]" aria-hidden="true" />
+                <ArrowRight className="ml-swipe-nudge h-3 w-3 text-[#fcb80b]" aria-hidden="true" />
               </span>
             </div>
           </div>
 
-          <div className="-mx-4 mt-5 flex snap-x snap-mandatory gap-3.5 overflow-x-auto px-4 pb-2 [overscroll-behavior-x:contain] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:mt-8 sm:grid sm:grid-cols-2 sm:gap-5 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-4 lg:gap-6">
+          <div data-reveal className="-mx-4 mt-5 flex snap-x snap-mandatory gap-3.5 overflow-x-auto px-4 pb-2 [overscroll-behavior-x:contain] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:mt-8 sm:grid sm:grid-cols-2 sm:gap-5 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-4 lg:gap-6">
             {HOME_DATA.products.cards.map((card) => (
               <article
                 key={card.slug}
-                className="group flex w-[78%] shrink-0 snap-start flex-col overflow-hidden rounded-2xl border border-border-strong bg-canvas shadow-[var(--ml-shadow-card)] transition-colors hover:border-accent sm:w-auto sm:shrink"
+                className="group flex w-[78%] shrink-0 snap-start flex-col overflow-hidden rounded-2xl border border-border-strong bg-canvas shadow-[var(--ml-shadow-card)] transition-all duration-300 hover:-translate-y-1 hover:border-accent sm:w-auto sm:shrink"
               >
                 <div className="relative overflow-hidden border-b border-border bg-[#191919]">
                   <SkeletonImage
@@ -204,7 +246,7 @@ export function HomePage() {
                 </div>
                 <div className="flex flex-1 flex-col justify-between p-4 sm:p-5">
                   <div>
-                    <h3 className="font-display text-base font-bold leading-snug text-ink sm:text-lg">
+                    <h3 className="font-display text-base font-bold leading-snug text-ink transition-colors group-hover:text-accent-text sm:text-lg">
                       {card.title}
                     </h3>
                     <p className="mt-1.5 text-xs leading-relaxed text-ink-muted sm:mt-2 sm:text-sm">
@@ -214,10 +256,10 @@ export function HomePage() {
                   <div className="mt-4 pt-1 sm:mt-5 sm:pt-2">
                     <Link
                       to={card.to}
-                      className="inline-flex min-h-[42px] w-full items-center justify-between gap-1.5 rounded-lg bg-accent px-3.5 py-2 text-xs font-bold text-accent-ink transition-colors hover:bg-accent-hover sm:min-h-[44px] sm:px-4 sm:text-sm"
+                      className="inline-flex min-h-[42px] w-full items-center justify-between gap-1.5 rounded-lg bg-accent px-3.5 py-2 text-xs font-bold text-accent-ink transition-all duration-200 hover:bg-accent-hover active:scale-[0.98] sm:min-h-[44px] sm:px-4 sm:text-sm"
                     >
                       <span className="truncate">{card.buttonLabel}</span>
-                      <ArrowRight className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" aria-hidden="true" />
+                      <ArrowRight className="h-3.5 w-3.5 shrink-0 transition-transform duration-200 group-hover:translate-x-1 sm:h-4 sm:w-4" aria-hidden="true" />
                     </Link>
                   </div>
                 </div>
@@ -230,7 +272,7 @@ export function HomePage() {
       {/* 5. Services (4 exact PDF cards) */}
       <section aria-labelledby="home-services-heading" className="bg-canvas py-12 sm:py-16 lg:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col justify-between gap-3 border-b border-border pb-5 sm:flex-row sm:items-end sm:gap-4 sm:pb-6">
+          <div data-reveal className="flex flex-col justify-between gap-3 border-b border-border pb-5 sm:flex-row sm:items-end sm:gap-4 sm:pb-6">
             <div>
               <h2
                 id="home-services-heading"
@@ -244,10 +286,10 @@ export function HomePage() {
             </div>
             <Link
               to="/services"
-              className="inline-flex min-h-[44px] shrink-0 items-center gap-1.5 self-start text-sm font-bold text-accent-text hover:underline sm:self-auto"
+              className="group inline-flex min-h-[44px] shrink-0 items-center gap-1.5 self-start text-sm font-bold text-accent-text hover:underline sm:self-auto"
             >
               <span>View full service scope</span>
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
             </Link>
           </div>
 
@@ -258,11 +300,13 @@ export function HomePage() {
                 <Link
                   key={service.id}
                   to={service.to}
-                  className="group flex min-w-0 flex-col justify-between rounded-2xl border border-border-strong bg-surface p-3.5 transition-colors duration-200 hover:border-accent sm:p-6"
+                  data-stagger
+                  data-stagger-index={idx}
+                  className="group flex min-w-0 flex-col justify-between rounded-2xl border border-border-strong bg-surface p-3.5 transition-all duration-300 hover:-translate-y-1 hover:border-accent sm:p-6"
                 >
                   <div>
                     <div className="flex items-center justify-between gap-2">
-                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-surface-elevated text-accent-text transition-colors group-hover:bg-accent group-hover:text-accent-ink sm:h-11 sm:w-11">
+                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-surface-elevated text-accent-text transition-all duration-300 group-hover:scale-110 group-hover:bg-accent group-hover:text-accent-ink sm:h-11 sm:w-11">
                         <Icon className="h-4 w-4 sm:h-5 sm:w-5" aria-hidden="true" />
                       </span>
                       <span className="font-mono text-[11px] font-bold text-ink-muted tabular-nums sm:text-xs">
@@ -270,7 +314,7 @@ export function HomePage() {
                       </span>
                     </div>
 
-                    <h3 className="mt-3.5 font-display text-[15px] font-bold leading-snug text-ink group-hover:text-accent-text sm:mt-5 sm:text-lg">
+                    <h3 className="mt-3.5 font-display text-[15px] font-bold leading-snug text-ink transition-colors group-hover:text-accent-text sm:mt-5 sm:text-lg">
                       {service.title}
                     </h3>
                     <p className="mt-1.5 text-xs leading-relaxed text-ink-muted sm:mt-2 sm:text-sm">
@@ -279,7 +323,7 @@ export function HomePage() {
                   </div>
                   <div className="mt-3.5 inline-flex min-h-[38px] items-center gap-1.5 text-xs font-bold text-accent-text sm:mt-5">
                     <span>Details</span>
-                    <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                    <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
                   </div>
                 </Link>
               );
@@ -293,6 +337,7 @@ export function HomePage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <h2
             id="home-serve-heading"
+            data-reveal
             className="font-display text-2xl font-black tracking-tight text-ink sm:text-3xl"
           >
             {HOME_DATA.whoWeServe.heading}
@@ -305,9 +350,11 @@ export function HomePage() {
               return (
                 <div
                   key={sector.id}
-                  className={`min-w-0 rounded-xl border border-border bg-canvas p-4 transition-colors duration-200 hover:border-accent sm:p-5 ${spanRemainder}`}
+                  data-stagger
+                  data-stagger-index={idx}
+                  className={`group min-w-0 rounded-xl border border-border bg-canvas p-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-accent sm:p-5 ${spanRemainder}`}
                 >
-                  <Icon className="h-5 w-5 text-accent-text" aria-hidden="true" />
+                  <Icon className="h-5 w-5 text-accent-text transition-transform duration-200 group-hover:scale-110" aria-hidden="true" />
                   <h3 className="mt-2.5 font-display text-sm font-bold text-ink sm:mt-3">{sector.title}</h3>
                   <p className="mt-1 text-xs leading-relaxed text-ink-muted sm:mt-1.5">{sector.note}</p>
                 </div>
@@ -324,7 +371,7 @@ export function HomePage() {
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-5 sm:gap-8 lg:grid-cols-12 lg:items-center">
-            <div className="min-w-0 space-y-2.5 sm:space-y-4 lg:col-span-6">
+            <div data-reveal className="min-w-0 space-y-2.5 sm:space-y-4 lg:col-span-6">
               <h2
                 id="home-standards-heading"
                 className="font-display text-xl font-black tracking-tight text-[#ffffff] sm:text-4xl"
@@ -337,10 +384,10 @@ export function HomePage() {
               <div className="hidden pt-2 sm:block">
                 <Link
                   to="/partners/sabo"
-                  className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-lg bg-[#fcb80b] px-5 py-2.5 text-sm font-bold text-[#111111] transition-colors hover:bg-[#fcb900]"
+                  className="group inline-flex min-h-[46px] items-center justify-center gap-2 rounded-lg bg-[#fcb80b] px-5 py-2.5 text-sm font-bold text-[#111111] transition-all duration-200 hover:bg-[#fcb900] active:scale-[0.98]"
                 >
                   <span>Explore SABO compliance systems</span>
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
                 </Link>
               </div>
             </div>
@@ -351,10 +398,12 @@ export function HomePage() {
                 <span className="text-[#fcb80b]">8 Frameworks</span>
               </div>
               <div className="grid grid-cols-4 gap-1.5 sm:gap-3">
-                {HOME_DATA.standards.regulations.map((reg) => (
+                {HOME_DATA.standards.regulations.map((reg, idx) => (
                   <div
                     key={reg}
-                    className="flex min-h-[40px] items-center justify-center rounded-lg border border-white/15 bg-showcase-surface px-1 py-1.5 text-center font-display text-[11px] font-black tracking-wide text-[#fcb80b] transition-colors duration-200 hover:border-[#fcb80b]/60 sm:min-h-[72px] sm:rounded-xl sm:px-4 sm:py-3 sm:text-base"
+                    data-stagger
+                    data-stagger-index={idx}
+                    className="flex min-h-[40px] items-center justify-center rounded-lg border border-white/15 bg-showcase-surface px-1 py-1.5 text-center font-display text-[11px] font-black tracking-wide text-[#fcb80b] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#fcb80b]/70 hover:bg-[#2a2d30] sm:min-h-[72px] sm:rounded-xl sm:px-4 sm:py-3 sm:text-base"
                   >
                     {reg}
                   </div>
@@ -365,10 +414,10 @@ export function HomePage() {
             <div className="sm:hidden">
               <Link
                 to="/partners/sabo"
-                className="inline-flex min-h-[42px] w-full items-center justify-center gap-2 rounded-lg bg-[#fcb80b] px-4 py-2 text-xs font-bold text-[#111111] transition-colors hover:bg-[#fcb900]"
+                className="group inline-flex min-h-[42px] w-full items-center justify-center gap-2 rounded-lg bg-[#fcb80b] px-4 py-2 text-xs font-bold text-[#111111] transition-all duration-200 hover:bg-[#fcb900] active:scale-[0.98]"
               >
                 <span>Explore SABO compliance systems</span>
-                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
               </Link>
             </div>
           </div>
@@ -378,7 +427,7 @@ export function HomePage() {
       {/* 8. How We Work (Static 6-step engineering lifecycle) */}
       <section aria-labelledby="home-process-heading" className="bg-canvas py-12 sm:py-16 lg:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="max-w-2xl">
+          <div data-reveal className="max-w-2xl">
             <h2
               id="home-process-heading"
               className="font-display text-2xl font-black tracking-tight text-ink sm:text-4xl"
@@ -391,13 +440,15 @@ export function HomePage() {
           </div>
 
           <div className="mt-7 grid grid-cols-2 gap-3 sm:mt-8 sm:gap-4 lg:grid-cols-3">
-            {HOME_DATA.howWeWork.steps.map((step) => (
+            {HOME_DATA.howWeWork.steps.map((step, idx) => (
               <div
                 key={step.step}
-                className="relative flex min-w-0 flex-col items-start rounded-2xl border border-border-strong border-t-2 border-t-[#fcb80b]/45 bg-surface p-3.5 text-left sm:p-6"
+                data-stagger
+                data-stagger-index={idx}
+                className="group relative flex min-w-0 flex-col items-start rounded-2xl border border-border-strong border-t-2 border-t-[#fcb80b]/45 bg-surface p-3.5 text-left transition-all duration-300 hover:-translate-y-0.5 hover:border-accent hover:border-t-[#fcb80b] sm:p-6"
               >
                 <div className="flex w-full items-center justify-between gap-2">
-                  <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-accent font-display text-xs font-black text-accent-ink tabular-nums sm:h-9 sm:w-9 sm:text-sm">
+                  <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-accent font-display text-xs font-black text-accent-ink tabular-nums transition-transform duration-300 group-hover:scale-110 sm:h-9 sm:w-9 sm:text-sm">
                     0{step.step}
                   </span>
                   <span className="font-mono text-[11px] font-semibold text-ink-muted tabular-nums sm:text-xs">
@@ -417,7 +468,7 @@ export function HomePage() {
       {/* 9. Projects ("Our work": Horizontal sliding rows on mobile, grids on tablet & desktop) */}
       <section aria-labelledby="home-projects-heading" className="border-y border-border bg-surface py-11 sm:py-16 lg:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-end sm:gap-4">
+          <div data-reveal className="flex flex-col justify-between gap-2 sm:flex-row sm:items-end sm:gap-4">
             <div className="max-w-3xl">
               <h2
                 id="home-projects-heading"
@@ -431,19 +482,24 @@ export function HomePage() {
             </div>
             <span className="inline-flex items-center gap-1 self-end text-[11px] font-semibold text-ink-muted sm:hidden">
               <span>Slide projects</span>
-              <ArrowRight className="h-3 w-3 text-[#fcb80b]" aria-hidden="true" />
+              <ArrowRight className="ml-swipe-nudge h-3 w-3 text-[#fcb80b]" aria-hidden="true" />
             </span>
           </div>
 
           {/* 3 PDF Problem -> Solution -> Result cards (horizontal slide on mobile, 3-col grid on lg+) */}
-          <div className="-mx-4 mt-5 flex snap-x snap-mandatory gap-3.5 overflow-x-auto px-4 pb-2 [overscroll-behavior-x:contain] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:mt-8 sm:grid sm:grid-cols-2 sm:gap-5 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-3 lg:gap-6">
+          <div data-reveal className="-mx-4 mt-5 flex snap-x snap-mandatory gap-3.5 overflow-x-auto px-4 pb-2 [overscroll-behavior-x:contain] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:mt-8 sm:grid sm:grid-cols-2 sm:gap-5 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-3 lg:gap-6">
             {HOME_DATA.projects.featuredCases.map((cs) => (
               <article
                 key={cs.id}
-                className="flex w-[86%] shrink-0 snap-start flex-col overflow-hidden rounded-2xl border border-border-strong bg-canvas shadow-[var(--ml-shadow-card)] transition-colors duration-200 hover:border-accent sm:w-auto sm:shrink"
+                className="group flex w-[86%] shrink-0 snap-start flex-col overflow-hidden rounded-2xl border border-border-strong bg-canvas shadow-[var(--ml-shadow-card)] transition-all duration-300 hover:-translate-y-1 hover:border-accent sm:w-auto sm:shrink"
               >
-                <div className="relative border-b border-border bg-[#191919]">
-                  <SkeletonImage src={cs.image} alt={cs.imageAlt} aspectRatio="16/9" />
+                <div className="relative overflow-hidden border-b border-border bg-[#191919]">
+                  <SkeletonImage
+                    src={cs.image}
+                    alt={cs.imageAlt}
+                    aspectRatio="16/9"
+                    className="transition-transform duration-500 group-hover:scale-105"
+                  />
                   <span className="absolute top-3 left-3 rounded-md bg-[#222222]/92 px-2.5 py-1 text-[11px] font-semibold text-[#fcb80b] backdrop-blur-xs">
                     {cs.categoryLabel}
                   </span>
@@ -472,7 +528,7 @@ export function HomePage() {
                       className="inline-flex min-h-[40px] items-center gap-1.5 text-xs font-bold text-accent-text hover:underline sm:min-h-[42px] sm:text-sm"
                     >
                       <span>View matching product line</span>
-                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                      <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
                     </Link>
                   </div>
                 </div>
@@ -482,30 +538,30 @@ export function HomePage() {
 
           {/* 8 Existing Project Showcases (Horizontal sliding row on mobile, 2/4-col grid on sm+) */}
           <div className="mt-9 border-t border-border pt-7 sm:mt-14 sm:pt-10">
-            <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-center sm:gap-4">
+            <div data-reveal className="flex flex-col justify-between gap-2 sm:flex-row sm:items-center sm:gap-4">
               <h3 className="font-display text-lg font-bold text-ink sm:text-2xl">
                 Delivered Equipment &amp; Project Showcases
               </h3>
               <div className="flex items-center justify-between gap-3 sm:block">
                 <Link
                   to="/products"
-                  className="inline-flex min-h-[38px] items-center gap-1.5 text-xs font-bold text-accent-text hover:underline sm:text-sm"
+                  className="group inline-flex min-h-[38px] items-center gap-1.5 text-xs font-bold text-accent-text hover:underline sm:text-sm"
                 >
                   <span>Explore all categories</span>
-                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
                 </Link>
                 <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-ink-muted sm:hidden">
                   <span>Slide</span>
-                  <ArrowRight className="h-3 w-3 text-[#fcb80b]" aria-hidden="true" />
+                  <ArrowRight className="ml-swipe-nudge h-3 w-3 text-[#fcb80b]" aria-hidden="true" />
                 </span>
               </div>
             </div>
 
-            <div className="-mx-4 mt-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-2 [overscroll-behavior-x:contain] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:mt-6 sm:grid sm:grid-cols-2 sm:gap-5 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-4">
+            <div data-reveal className="-mx-4 mt-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-2 [overscroll-behavior-x:contain] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:mt-6 sm:grid sm:grid-cols-2 sm:gap-5 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-4">
               {HOME_DATA.projects.showcaseProjects.map((proj) => (
                 <article
                   key={proj.slug}
-                  className="group flex w-[68%] shrink-0 snap-start flex-col overflow-hidden rounded-xl border border-border bg-canvas transition-colors hover:border-accent sm:w-auto sm:shrink"
+                  className="group flex w-[68%] shrink-0 snap-start flex-col overflow-hidden rounded-xl border border-border bg-canvas transition-all duration-300 hover:-translate-y-0.5 hover:border-accent sm:w-auto sm:shrink"
                 >
                   <div className="overflow-hidden border-b border-border bg-[#191919]">
                     <SkeletonImage
@@ -535,7 +591,7 @@ export function HomePage() {
                         className="inline-flex min-h-[38px] items-center gap-1.5 text-xs font-bold text-accent-text hover:underline"
                       >
                         <span>Read More</span>
-                        <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                        <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
                       </Link>
                     </div>
                   </div>
@@ -553,20 +609,23 @@ export function HomePage() {
             <div className="min-w-0 space-y-4 sm:space-y-5 lg:col-span-6">
               <h2
                 id="home-why-heading"
+                data-reveal
                 className="font-display text-2xl font-black tracking-tight text-ink sm:text-4xl"
               >
                 {HOME_DATA.whyMechanicLabs.heading}
               </h2>
-              <p className="text-sm leading-relaxed text-ink-muted sm:text-base">
+              <p data-reveal className="text-sm leading-relaxed text-ink-muted sm:text-base">
                 {HOME_DATA.whyMechanicLabs.intro}
               </p>
               <ul className="space-y-2.5 pt-1 sm:space-y-3 sm:pt-2">
-                {HOME_DATA.whyMechanicLabs.items.map((item) => (
+                {HOME_DATA.whyMechanicLabs.items.map((item, idx) => (
                   <li
                     key={item.id}
-                    className="flex items-start gap-3 rounded-xl border border-border bg-surface p-3.5 transition-colors hover:border-accent sm:p-4"
+                    data-stagger
+                    data-stagger-index={idx}
+                    className="group flex items-start gap-3 rounded-xl border border-border bg-surface p-3.5 transition-all duration-200 hover:translate-x-1 hover:border-accent sm:p-4"
                   >
-                    <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-accent-text" aria-hidden="true" />
+                    <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-accent-text transition-transform duration-200 group-hover:scale-110" aria-hidden="true" />
                     <div className="min-w-0 text-sm">
                       <span className="font-bold text-ink">{item.title}: </span>
                       <span className="text-ink-muted">{item.description}</span>
@@ -576,7 +635,7 @@ export function HomePage() {
               </ul>
             </div>
 
-            <div className="min-w-0 lg:col-span-6">
+            <div data-reveal className="min-w-0 lg:col-span-6">
               <div className="overflow-hidden rounded-2xl border border-border-strong bg-surface p-3 shadow-[var(--ml-shadow-card)] sm:p-4">
                 <SkeletonImage
                   src={HOME_DATA.whyMechanicLabs.image}
@@ -596,7 +655,7 @@ export function HomePage() {
         className="border-y border-white/10 bg-[#191b1d] py-12 text-ink sm:py-16"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="max-w-2xl">
+          <div data-reveal className="max-w-2xl">
             <span className="inline-block text-xs font-bold tracking-widest uppercase text-[#fcb80b]">
               Authorized Technology Partners
             </span>
@@ -612,11 +671,13 @@ export function HomePage() {
           </div>
 
           <div className="mt-6 grid grid-cols-1 gap-5 sm:mt-8 md:grid-cols-2 md:gap-6">
-            {HOME_DATA.globalPartners.partners.map((partner) => (
+            {HOME_DATA.globalPartners.partners.map((partner, idx) => (
               <Link
                 key={partner.slug}
                 to={partner.to}
-                className="group flex min-w-0 flex-col justify-between gap-5 rounded-2xl border border-border-strong bg-canvas p-5 text-ink shadow-[var(--ml-shadow-card)] transition-colors duration-200 hover:border-accent sm:p-8"
+                data-stagger
+                data-stagger-index={idx}
+                className="group flex min-w-0 flex-col justify-between gap-5 rounded-2xl border border-border-strong bg-canvas p-5 text-ink shadow-[var(--ml-shadow-card)] transition-all duration-300 hover:-translate-y-1 hover:border-accent sm:p-8"
               >
                 <div className="space-y-4">
                   <div className="flex h-16 items-center justify-start rounded-xl border border-black/10 bg-[#f4f5f7] px-4 py-2 sm:h-20">
@@ -625,7 +686,7 @@ export function HomePage() {
                       alt={partner.logoAlt}
                       loading="lazy"
                       decoding="async"
-                      className="max-h-12 w-auto max-w-[220px] object-contain sm:max-h-14 sm:max-w-[260px]"
+                      className="max-h-12 w-auto max-w-[220px] object-contain transition-transform duration-300 group-hover:scale-105 sm:max-h-14 sm:max-w-[260px]"
                     />
                   </div>
                   <h3 className="font-display text-xl font-bold text-ink">{partner.name}</h3>
@@ -633,7 +694,7 @@ export function HomePage() {
                 </div>
                 <span className="inline-flex min-h-[38px] items-center gap-1.5 text-sm font-bold text-[#fcb80b] underline decoration-[#fcb80b]/45 decoration-2 underline-offset-4 group-hover:decoration-[#fcb80b]">
                   <span>View partner equipment &amp; brochures</span>
-                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                  <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
                 </span>
               </Link>
             ))}
@@ -644,7 +705,7 @@ export function HomePage() {
       {/* 12. Customers (Verbatim quotes carousel + interactive 6-logo trust strip) */}
       <section aria-labelledby="home-customers-heading" className="bg-surface py-12 sm:py-16 lg:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col justify-between gap-4 pb-6 sm:flex-row sm:items-end">
+          <div data-reveal className="flex flex-col justify-between gap-4 pb-6 sm:flex-row sm:items-end">
             <div>
               <h2
                 id="home-customers-heading"
@@ -676,7 +737,7 @@ export function HomePage() {
           />
 
           {/* Interactive 6-Logo Trust Strip: click any client logo to jump to its quote */}
-          <div className="mt-9 border-t border-border pt-7 sm:mt-12 sm:pt-8">
+          <div data-reveal className="mt-9 border-t border-border pt-7 sm:mt-12 sm:pt-8">
             <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
               <p className="text-xs font-semibold tracking-wide text-ink-muted uppercase">
                 Trusted by Automotive Safety &amp; Component Validation Teams
@@ -701,7 +762,7 @@ export function HomePage() {
                     }}
                     aria-pressed={isSelected}
                     aria-label={`View quote from ${logo.name}`}
-                    className={`flex h-16 items-center justify-center rounded-xl border bg-[#ffffff] p-2.5 transition-all duration-200 hover:-translate-y-0.5 sm:h-20 sm:p-3 ${
+                    className={`flex h-16 items-center justify-center rounded-xl border bg-[#ffffff] p-2.5 transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.98] sm:h-20 sm:p-3 ${
                       isSelected
                         ? 'border-2 border-[#fcb80b] ring-2 ring-[#fcb80b]/35'
                         : 'border-border hover:border-[#fcb80b]/60'
@@ -726,7 +787,7 @@ export function HomePage() {
       <section aria-labelledby="home-team-heading" className="bg-canvas py-12 sm:py-16 lg:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center lg:gap-10">
-            <div className="min-w-0 overflow-hidden rounded-2xl border border-border-strong bg-surface lg:col-span-5">
+            <div data-reveal className="min-w-0 overflow-hidden rounded-2xl border border-border-strong bg-surface lg:col-span-5">
               <SkeletonImage
                 src={HOME_DATA.teamAndFacility.image}
                 alt={HOME_DATA.teamAndFacility.imageAlt}
@@ -737,16 +798,22 @@ export function HomePage() {
             <div className="min-w-0 space-y-4 sm:space-y-5 lg:col-span-7">
               <h2
                 id="home-team-heading"
+                data-reveal
                 className="font-display text-2xl font-black tracking-tight text-ink sm:text-4xl"
               >
                 {HOME_DATA.teamAndFacility.heading}
               </h2>
-              <p className="text-sm leading-relaxed text-ink-muted sm:text-base">
+              <p data-reveal className="text-sm leading-relaxed text-ink-muted sm:text-base">
                 {HOME_DATA.teamAndFacility.summary}
               </p>
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 sm:gap-4">
-                {HOME_DATA.teamAndFacility.highlights.map((h) => (
-                  <div key={h.title} className="min-w-0 rounded-xl border border-border bg-surface p-4">
+                {HOME_DATA.teamAndFacility.highlights.map((h, idx) => (
+                  <div
+                    key={h.title}
+                    data-stagger
+                    data-stagger-index={idx}
+                    className="min-w-0 rounded-xl border border-border bg-surface p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-accent"
+                  >
                     <h3 className="font-display text-sm font-bold text-ink">{h.title}</h3>
                     <p className="mt-1.5 text-xs leading-relaxed text-ink-muted">{h.detail}</p>
                   </div>
@@ -760,7 +827,7 @@ export function HomePage() {
       {/* 14. Resources */}
       <section aria-labelledby="home-resources-heading" className="border-y border-border bg-surface py-12 sm:py-16 lg:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="max-w-2xl">
+          <div data-reveal className="max-w-2xl">
             <h2
               id="home-resources-heading"
               className="font-display text-2xl font-black tracking-tight text-ink sm:text-4xl"
@@ -773,7 +840,7 @@ export function HomePage() {
           </div>
 
           <div className="mt-6 grid grid-cols-1 gap-4 sm:mt-8 sm:gap-5 md:grid-cols-3">
-            {HOME_DATA.resources.actions.map((action) => {
+            {HOME_DATA.resources.actions.map((action, idx) => {
               const Icon =
                 action.kind === 'profile'
                   ? FileText
@@ -785,10 +852,12 @@ export function HomePage() {
                 return (
                   <div
                     key={action.id}
-                    className="flex min-w-0 flex-col justify-between rounded-2xl border border-border-strong bg-canvas p-5 sm:p-6"
+                    data-stagger
+                    data-stagger-index={idx}
+                    className="group flex min-w-0 flex-col justify-between rounded-2xl border border-border-strong bg-canvas p-5 transition-all duration-300 hover:-translate-y-1 hover:border-accent sm:p-6"
                   >
                     <div>
-                      <Icon className="h-6 w-6 text-accent-text" aria-hidden="true" />
+                      <Icon className="h-6 w-6 text-accent-text transition-transform duration-200 group-hover:scale-110" aria-hidden="true" />
                       <h3 className="mt-3 font-display text-lg font-bold text-ink sm:mt-4">
                         {action.label}
                       </h3>
@@ -802,7 +871,7 @@ export function HomePage() {
                         className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg border border-border-strong bg-surface px-4 py-2 text-sm font-bold text-ink transition-colors hover:border-accent hover:text-accent-text sm:w-auto"
                       >
                         <span>Explore equipment previews</span>
-                        <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                        <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
                       </Link>
                     </div>
                   </div>
@@ -812,10 +881,12 @@ export function HomePage() {
               return (
                 <div
                   key={action.id}
-                  className="flex min-w-0 flex-col justify-between rounded-2xl border border-border-strong bg-canvas p-5 sm:p-6"
+                  data-stagger
+                  data-stagger-index={idx}
+                  className="group flex min-w-0 flex-col justify-between rounded-2xl border border-border-strong bg-canvas p-5 transition-all duration-300 hover:-translate-y-1 hover:border-accent sm:p-6"
                 >
                   <div>
-                    <Icon className="h-6 w-6 text-accent-text" aria-hidden="true" />
+                    <Icon className="h-6 w-6 text-accent-text transition-transform duration-200 group-hover:scale-110" aria-hidden="true" />
                     <h3 className="mt-3 font-display text-lg font-bold text-ink sm:mt-4">{action.label}</h3>
                     <p className="mt-1.5 text-sm leading-relaxed text-ink-muted sm:mt-2">
                       {action.description}
@@ -827,7 +898,7 @@ export function HomePage() {
                       className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg border border-border-strong bg-surface px-4 py-2 text-sm font-bold text-ink transition-colors hover:border-accent hover:text-accent-text sm:w-auto"
                     >
                       <span>{action.label}</span>
-                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                      <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
                     </Link>
                   </div>
                 </div>
@@ -840,7 +911,10 @@ export function HomePage() {
       {/* 15. Careers */}
       <section aria-labelledby="home-careers-heading" className="border-y border-white/10 bg-[#191b1d] py-10 text-ink sm:py-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col items-stretch justify-between gap-5 rounded-2xl border border-[#fcb80b]/30 bg-gradient-to-r from-[#222528] to-[#1b1d1f] p-5 sm:flex-row sm:items-center sm:gap-6 sm:p-8">
+          <div
+            data-reveal
+            className="flex flex-col items-stretch justify-between gap-5 rounded-2xl border border-[#fcb80b]/30 bg-gradient-to-r from-[#222528] to-[#1b1d1f] p-5 transition-colors hover:border-[#fcb80b]/55 sm:flex-row sm:items-center sm:gap-6 sm:p-8"
+          >
             <div className="flex items-start gap-3.5 sm:gap-4">
               <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#fcb80b]/35 bg-[#fcb80b]/12 text-[#fcb80b] sm:h-12 sm:w-12">
                 <Briefcase className="h-5 w-5 sm:h-6 sm:w-6" aria-hidden="true" />
@@ -855,10 +929,10 @@ export function HomePage() {
 
             <Link
               to={HOME_DATA.careers.to}
-              className="inline-flex min-h-[48px] shrink-0 items-center justify-center gap-2 rounded-lg bg-[#fcb80b] px-6 py-3 text-sm font-bold text-[#111111] transition-colors hover:bg-[#fcb900]"
+              className="group inline-flex min-h-[48px] shrink-0 items-center justify-center gap-2 rounded-lg bg-[#fcb80b] px-6 py-3 text-sm font-bold text-[#111111] transition-all duration-200 hover:bg-[#fcb900] active:scale-[0.98]"
             >
               <span>{HOME_DATA.careers.ctaLabel}</span>
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
             </Link>
           </div>
         </div>
@@ -868,7 +942,7 @@ export function HomePage() {
       <section id="contact" aria-labelledby="home-contact-section-heading" className="bg-canvas py-12 sm:py-16 lg:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start lg:gap-10">
-            <div className="min-w-0 space-y-5 lg:col-span-5">
+            <div data-reveal className="min-w-0 space-y-5 lg:col-span-5">
               <div>
                 <h2
                   id="home-contact-section-heading"
