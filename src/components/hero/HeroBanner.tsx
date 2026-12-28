@@ -103,21 +103,24 @@ export function HeroBanner({
   return (
     <section
       aria-label="Automotive testing solutions showcase"
-      className="relative isolate flex min-h-[415px] items-end overflow-hidden bg-[#141718] text-[#ffffff] sm:min-h-[460px] sm:items-center lg:min-h-[505px]"
+      className="relative isolate overflow-hidden bg-[#141718] pt-3 text-[#ffffff] sm:flex sm:min-h-[460px] sm:items-center sm:pt-0 lg:min-h-[505px]"
     >
-      {/* Fallback still photograph */}
+      {/* Desktop fallback still photograph */}
       <img
         src="/media/images/slider-1.jpg"
         alt=""
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-20 mix-blend-luminosity"
+        className="pointer-events-none hidden sm:block sm:absolute sm:inset-0 sm:h-full sm:w-full sm:object-cover sm:opacity-20 sm:mix-blend-luminosity"
         loading="eager"
         decoding="async"
       />
 
-      {/* Dual silent hero videos (Bracket CAD Fixture + Crash Sled Lab) looping sequentially */}
+      {/* Video viewport: compact framed window on mobile (< sm), full-bleed background on sm+ */}
       {!videoErrored && (
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none relative mx-auto aspect-video w-[calc(100%-2.5rem)] max-w-[300px] overflow-hidden rounded-xl border border-white/12 bg-[#0f1113] shadow-lg sm:absolute sm:inset-0 sm:mx-0 sm:aspect-auto sm:h-full sm:w-full sm:max-w-none sm:rounded-none sm:border-0 sm:bg-transparent sm:shadow-none"
+        >
           {HERO_VIDEOS.map((scene, idx) => {
             const isActive = idx === activeIndex;
             return (
@@ -137,30 +140,27 @@ export function HeroBanner({
                     setVideoErrored(true);
                   }
                 }}
-                className={`absolute inset-0 h-full w-full object-cover object-[58%_22%] transition-opacity duration-500 sm:object-center ${
+                className={`absolute inset-0 h-full w-full scale-[1.28] origin-[98%_44%] object-contain transition-opacity duration-500 sm:scale-100 sm:origin-center sm:object-cover sm:object-center ${
                   isActive ? 'opacity-100' : 'opacity-0'
                 }`}
               />
             );
           })}
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-6 bg-gradient-to-t from-[#0f1113]/65 to-transparent sm:hidden" />
         </div>
       )}
 
-      {/* Readability scrim: bottom-up on phones so upper video frame stays bright & clear; left-to-right on sm+ */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#141718] via-[#141718]/78 via-50% to-[#141718]/5 sm:hidden"
-      />
+      {/* Directional readability scrim on sm+ and subtle bottom blend */}
       <div
         aria-hidden="true"
         className="pointer-events-none hidden sm:block sm:absolute sm:inset-0 sm:bg-gradient-to-r sm:from-[#141718]/88 sm:via-[#141718]/48 sm:to-transparent"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#151718] to-transparent sm:h-20"
+        className="pointer-events-none hidden sm:block sm:absolute sm:inset-x-0 sm:bottom-0 sm:h-20 sm:bg-gradient-to-t sm:from-[#151718] sm:to-transparent"
       />
 
-      <div className="relative z-10 mx-auto w-full max-w-7xl px-4 pt-36 pb-5 sm:px-6 sm:py-11 lg:px-8 lg:py-12">
+      <div className="relative z-10 mx-auto w-full max-w-7xl px-4 pt-3.5 pb-5 sm:px-6 sm:py-11 lg:px-8 lg:py-12">
         <div className="max-w-2xl space-y-2.5 sm:space-y-5">
           <div className="ml-hero-step-1 hidden sm:inline-flex flex-wrap items-center gap-2 rounded-full border border-[#fcb80b]/40 bg-[#222222]/90 px-3.5 py-1.5 text-xs font-semibold text-[#f4f4f4] backdrop-blur-sm">
             <ShieldCheck className="h-3.5 w-3.5 text-[#fcb80b]" aria-hidden="true" />
