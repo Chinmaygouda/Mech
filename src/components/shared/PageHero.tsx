@@ -38,20 +38,20 @@ export function PageHero({
         aria-hidden="true"
       />
 
-      <div className="relative z-10 mx-auto max-w-7xl px-4 py-9 sm:px-6 sm:py-14 lg:px-8">
-        <nav aria-label="Breadcrumb" className="mb-3 flex flex-wrap items-center gap-1 text-xs text-[#f4f4f4]/75 sm:mb-4 sm:gap-1.5">
+      <div className="relative z-10 mx-auto max-w-7xl px-4 py-7 sm:px-6 sm:py-14 lg:px-8">
+        <nav aria-label="Breadcrumb" className="mb-2.5 flex flex-wrap items-center gap-1 text-xs text-[#f4f4f4]/75 sm:mb-4 sm:gap-1.5">
           {breadcrumbs.map((crumb, idx) => (
             <span key={crumb.label} className="inline-flex items-center gap-1 sm:gap-1.5">
               {idx > 0 && <ChevronRight className="h-3.5 w-3.5 text-[#fcb80b]" aria-hidden="true" />}
               {crumb.to ? (
                 <Link
                   to={crumb.to}
-                  className="inline-flex min-h-[36px] items-center font-medium transition-colors hover:text-[#fcb80b] sm:min-h-0"
+                  className="inline-flex min-h-[44px] min-w-[44px] items-center font-medium transition-colors hover:text-[#fcb80b] sm:min-h-0 sm:min-w-0"
                 >
                   {crumb.label}
                 </Link>
               ) : (
-                <span className="inline-flex min-h-[36px] items-center font-semibold text-[#fcb80b] sm:min-h-0" aria-current="page">
+                <span className="inline-flex min-h-[44px] items-center font-semibold text-[#fcb80b] sm:min-h-0" aria-current="page">
                   {crumb.label}
                 </span>
               )}

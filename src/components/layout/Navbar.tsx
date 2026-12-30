@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { ChevronDown, Mail, Menu, Phone, ShieldCheck, X } from 'lucide-react';
+import { ChevronDown, Mail, MapPin, Menu, Phone, ShieldCheck, X } from 'lucide-react';
 
 interface NavDropdownItem {
   label: string;
@@ -164,13 +164,10 @@ export function Navbar() {
 
       {/* Top utility strip: compact single-row bar on mobile, full details on sm+ */}
       <div className="border-t-2 border-t-[#fcb80b] border-b border-white/10 bg-[#151718] text-[#e5e7eb]">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-4 py-1.5 text-[11.5px] sm:gap-x-4 sm:px-6 sm:py-2 sm:text-[13px] lg:px-8">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-4 py-0.5 text-xs sm:gap-x-4 sm:px-6 sm:py-2 sm:text-[13px] lg:px-8">
           <div className="flex min-w-0 items-center gap-1.5 font-medium text-[#d4d4d8] sm:gap-2">
-            <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-[#fcb80b] sm:h-4 sm:w-4" aria-hidden="true" />
-            <span className="truncate">
-              ISO 9001:2015<span className="hidden xs:inline sm:inline"> Certified</span> · Pune
-              <span className="hidden sm:inline">, India</span>
-            </span>
+            <MapPin className="h-3.5 w-3.5 shrink-0 text-[#fcb80b] sm:h-4 sm:w-4" aria-hidden="true" />
+            <span className="truncate">Pune, India</span>
           </div>
 
           <div className="flex shrink-0 items-center gap-3 sm:gap-5">
@@ -183,7 +180,7 @@ export function Navbar() {
             </a>
             <a
               href="tel:+919538394613"
-              className="inline-flex min-h-[32px] items-center gap-1.5 font-semibold text-[#ffffff] transition-colors hover:text-[#fcb80b] tabular-nums sm:min-h-0"
+              className="inline-flex min-h-[44px] items-center gap-1.5 font-semibold text-[#ffffff] transition-colors hover:text-[#fcb80b] tabular-nums sm:min-h-0"
             >
               <Phone className="h-3.5 w-3.5 shrink-0 text-[#fcb80b] sm:h-4 sm:w-4" aria-hidden="true" />
               <span>+91 95383 94613</span>
@@ -201,31 +198,51 @@ export function Navbar() {
 
       {/* Sticky glass main navbar */}
       <header ref={navRef} className="glass-nav sticky top-0 z-40 w-full border-b border-white/10 shadow-sm">
-        <div className="mx-auto flex h-[64px] max-w-7xl items-center justify-between gap-2 px-4 sm:h-[74px] sm:px-6 lg:h-[82px] lg:gap-3 lg:px-5 xl:gap-4 xl:px-8">
-          <Link
-            to="/"
-            className="flex shrink-0 items-center rounded-lg border border-black/15 bg-[#f2f3f5] px-2 py-1 shadow-xs transition-opacity hover:opacity-95 sm:px-2.5 sm:py-1.5"
-            aria-label="Mechanic Labs home"
-          >
-            {!logoFailed ? (
-              <img
-                src="/media/images/logo.png"
-                alt="Mechanic Labs"
-                className="h-7 w-auto object-contain sm:h-9 xl:h-11"
-                onError={() => setLogoFailed(true)}
-              />
-            ) : (
-              <span className="inline-flex items-center gap-2 font-display text-base font-black tracking-tight text-[#111111]">
-                <span className="inline-flex h-8 w-8 items-center justify-center rounded bg-[#fcb80b] text-xs font-black text-[#111111]">
-                  ML
+        <div className="mx-auto flex h-[64px] max-w-7xl items-center justify-between gap-2 px-4 sm:h-[74px] sm:px-6 lg:h-[80px] lg:gap-2.5 lg:px-5 xl:gap-3 xl:px-6">
+          <div className="flex min-w-0 items-center gap-2 sm:gap-2.5 lg:gap-2 xl:gap-2.5">
+            <Link
+              to="/"
+              className="flex min-h-[44px] shrink-0 items-center rounded-lg border border-black/15 bg-[#f2f3f5] px-2 py-1 shadow-xs transition-opacity hover:opacity-95 sm:min-h-0 sm:px-2.5 sm:py-1.5 lg:px-2 lg:py-1 xl:px-2.5 xl:py-1.5"
+              aria-label="Mechanic Labs home"
+            >
+              {!logoFailed ? (
+                <img
+                  src="/media/images/logo.png"
+                  alt="Mechanic Labs"
+                  className="h-7 w-auto object-contain sm:h-9 lg:h-7 xl:h-9 2xl:h-10"
+                  onError={() => setLogoFailed(true)}
+                />
+              ) : (
+                <span className="inline-flex items-center gap-2 font-display text-base font-black tracking-tight text-[#111111]">
+                  <span className="inline-flex h-8 w-8 items-center justify-center rounded bg-[#fcb80b] text-xs font-black text-[#111111]">
+                    ML
+                  </span>
+                  <span>MECHANIC LABS</span>
                 </span>
-                <span>MECHANIC LABS</span>
+              )}
+            </Link>
+
+            <div className="inline-flex min-w-0 shrink-0 items-center gap-1.5 rounded-md border border-white/15 bg-white/5 px-2 py-1 text-[9.5px] font-semibold leading-[1.15] text-[#fcb80b] sm:px-2.5 sm:py-1 sm:text-xs sm:leading-snug lg:px-2 lg:py-1 lg:text-[9.5px] lg:leading-[1.15] xl:px-2.5 xl:py-1 xl:text-[11px] xl:leading-snug 2xl:text-xs">
+              <ShieldCheck
+                className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4 lg:h-3.5 lg:w-3.5 xl:h-3.5 xl:w-3.5 2xl:h-4 2xl:w-4"
+                aria-hidden="true"
+              />
+              <span className="sm:whitespace-nowrap lg:whitespace-normal xl:whitespace-nowrap">
+                <span className="block min-[360px]:whitespace-nowrap sm:inline lg:block xl:inline">
+                  ISO 9001:2015 Certified
+                </span>
+                <span className="hidden sm:inline lg:hidden xl:inline" aria-hidden="true">
+                  {' · '}
+                </span>
+                <span className="block min-[360px]:whitespace-nowrap sm:inline lg:block xl:inline">
+                  MSME Registered
+                </span>
               </span>
-            )}
-          </Link>
+            </div>
+          </div>
 
           {/* Desktop 8-item menu */}
-          <nav aria-label="Primary navigation" className="hidden lg:flex lg:items-center lg:gap-0.5 xl:gap-1 2xl:gap-1.5">
+          <nav aria-label="Primary navigation" className="hidden lg:flex lg:shrink-0 lg:items-center lg:gap-0.5 xl:gap-0.5 2xl:gap-1">
             {PRIMARY_NAV_ITEMS.map((item) => {
               const hasDropdown = Boolean(item.children?.length);
               const isDropdownOpen = openDropdown === item.label;
@@ -245,7 +262,7 @@ export function Navbar() {
                     to={item.to}
                     end={item.end}
                     className={({ isActive }) =>
-                      `whitespace-nowrap rounded-lg px-2 py-2 text-[12px] font-semibold transition-colors xl:px-2.5 xl:text-[13.5px] 2xl:px-3 2xl:text-[14.5px] ${
+                      `whitespace-nowrap rounded-lg px-1.5 py-2 text-[11px] font-semibold transition-colors xl:px-2 xl:text-[12.5px] 2xl:px-2.5 2xl:text-[13.5px] ${
                         isActive
                           ? 'bg-[#fcb80b]/12 font-bold text-[#fcb80b] ring-1 ring-[#fcb80b]/40 shadow-[inset_0_-2px_0_0_#fcb80b]'
                           : 'text-ink hover:bg-surface-elevated hover:text-accent-text'
@@ -273,7 +290,7 @@ export function Navbar() {
                   >
                     <Link
                       to={item.to}
-                      className="whitespace-nowrap py-2 pl-2 pr-0.5 text-[12px] font-semibold xl:pl-2.5 xl:pr-1 xl:text-[13.5px] 2xl:pl-3 2xl:text-[14.5px]"
+                      className="whitespace-nowrap py-2 pl-1.5 pr-0.5 text-[11px] font-semibold xl:pl-2 xl:pr-0.5 xl:text-[12.5px] 2xl:pl-2.5 2xl:pr-1 2xl:text-[13.5px]"
                     >
                       {item.label}
                     </Link>
@@ -283,10 +300,10 @@ export function Navbar() {
                       aria-expanded={isDropdownOpen}
                       aria-haspopup="true"
                       onClick={() => setOpenDropdown((prev) => (prev === item.label ? null : item.label))}
-                      className="flex items-center py-2 pr-1.5 pl-0.5 xl:pr-2"
+                      className="flex items-center py-2 pr-1 pl-0.5 xl:pr-1.5"
                     >
                       <ChevronDown
-                        className={`h-3.5 w-3.5 transition-transform duration-150 ${
+                        className={`h-3 w-3 transition-transform duration-150 xl:h-3.5 xl:w-3.5 ${
                           isDropdownOpen ? 'rotate-180' : ''
                         }`}
                         aria-hidden="true"
@@ -387,8 +404,8 @@ export function Navbar() {
                 </button>
               </div>
 
-              <div className="flex-1 overflow-y-auto px-4 py-4">
-                <ul className="space-y-1.5">
+              <div className="flex flex-1 flex-col overflow-y-auto">
+                <ul className="space-y-1.5 px-4 pt-4 pb-3">
                   {PRIMARY_NAV_ITEMS.map((item) => {
                     const hasDropdown = Boolean(item.children?.length);
                     const expanded = Boolean(mobileExpanded[item.label]);
@@ -400,11 +417,11 @@ export function Navbar() {
                             to={item.to}
                             end={item.end}
                             className={({ isActive }) =>
-                                `flex min-h-[44px] items-center rounded-lg px-3.5 py-2.5 text-sm font-semibold transition-colors ${
-                                  isActive
-                                    ? 'border border-[#fcb80b]/40 bg-[#fcb80b]/12 text-[#fcb80b]'
-                                    : 'text-ink hover:bg-surface'
-                                }`
+                              `flex min-h-[44px] items-center rounded-lg px-3.5 py-2.5 text-sm font-semibold transition-colors ${
+                                isActive
+                                  ? 'border border-[#fcb80b]/40 bg-[#fcb80b]/12 text-[#fcb80b]'
+                                  : 'text-ink hover:bg-surface'
+                              }`
                             }
                           >
                             {item.label}
@@ -447,7 +464,7 @@ export function Navbar() {
                                 <NavLink
                                   to={child.to}
                                   className={({ isActive }) =>
-                                    `flex min-h-[40px] items-center rounded-md px-3 py-2 text-xs font-semibold ${
+                                    `flex min-h-[44px] items-center rounded-md px-3 py-2 text-xs font-semibold ${
                                       isActive
                                         ? 'border border-[#fcb80b]/40 bg-[#fcb80b]/12 text-[#fcb80b]'
                                         : 'text-ink-muted hover:bg-surface-elevated hover:text-ink'
@@ -465,37 +482,39 @@ export function Navbar() {
                   })}
                 </ul>
 
-                <div className="mt-6 grid grid-cols-2 gap-2 border-t border-border pt-5">
-                  <Link
-                    to="/careers"
-                    className="flex min-h-[44px] items-center justify-center rounded-lg border border-border-strong bg-surface px-3 text-sm font-semibold text-ink hover:border-accent"
-                  >
-                    Careers
-                  </Link>
-                  <Link
-                    to="/contact"
-                    className="flex min-h-[44px] items-center justify-center rounded-lg bg-accent px-3 text-sm font-bold text-accent-ink hover:bg-accent-hover"
-                  >
-                    Contact Us
-                  </Link>
-                </div>
-              </div>
+                <div className="mt-auto border-t border-border bg-surface/50 px-4 pt-3.5 pb-2">
+                  <div className="grid grid-cols-2 gap-2 pb-3">
+                    <Link
+                      to="/careers"
+                      className="flex min-h-[44px] items-center justify-center rounded-lg border border-border-strong bg-surface px-3 text-sm font-semibold text-ink hover:border-accent"
+                    >
+                      Careers
+                    </Link>
+                    <Link
+                      to="/contact"
+                      className="flex min-h-[44px] items-center justify-center rounded-lg bg-accent px-3 text-sm font-bold text-accent-ink hover:bg-accent-hover"
+                    >
+                      Contact Us
+                    </Link>
+                  </div>
 
-              <div className="border-t border-border bg-surface px-5 py-4 text-xs text-ink-muted space-y-2">
-                <a
-                  href="mailto:marketing@mechaniclabs.in"
-                  className="flex items-center gap-2 font-medium text-ink hover:text-accent-text"
-                >
-                  <Mail className="h-4 w-4 text-accent-text" aria-hidden="true" />
-                  marketing@mechaniclabs.in
-                </a>
-                <a
-                  href="tel:+919538394613"
-                  className="flex items-center gap-2 font-semibold text-ink hover:text-accent-text tabular-nums"
-                >
-                  <Phone className="h-4 w-4 text-accent-text" aria-hidden="true" />
-                  +91 95383 94613
-                </a>
+                  <div className="border-t border-border pt-2 text-xs text-ink-muted">
+                    <a
+                      href="mailto:marketing@mechaniclabs.in"
+                      className="flex min-h-[44px] items-center gap-2.5 font-medium text-ink transition-colors hover:text-accent-text"
+                    >
+                      <Mail className="h-4 w-4 shrink-0 text-accent-text" aria-hidden="true" />
+                      <span>marketing@mechaniclabs.in</span>
+                    </a>
+                    <a
+                      href="tel:+919538394613"
+                      className="flex min-h-[44px] items-center gap-2.5 font-semibold text-ink transition-colors hover:text-accent-text tabular-nums"
+                    >
+                      <Phone className="h-4 w-4 shrink-0 text-accent-text" aria-hidden="true" />
+                      <span>+91 95383 94613</span>
+                    </a>
+                  </div>
+                </div>
               </div>
             </aside>
           </div>

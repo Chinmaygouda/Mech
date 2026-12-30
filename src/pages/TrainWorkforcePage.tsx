@@ -17,7 +17,7 @@ export function TrainWorkforcePage() {
         breadcrumbs={[{ label: 'Home', to: '/' }, { label: 'Train your Workforce' }]}
       />
 
-      <section className="bg-canvas py-12 sm:py-16 lg:py-20">
+      <section className="bg-canvas py-9 sm:py-16 lg:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-5 sm:gap-6 md:grid-cols-2">
             {TRAIN_WORKFORCE_DATA.modules.map((mod, idx) => (
@@ -46,10 +46,10 @@ export function TrainWorkforcePage() {
                   </ul>
                 </div>
 
-                <div className="mt-5 border-t border-border pt-3 sm:mt-6 sm:pt-4">
+                <div className="mt-4 border-t border-border pt-2.5 sm:mt-6 sm:pt-4">
                   <Link
                     to={mod.relatedRoute}
-                    className="inline-flex min-h-[40px] items-center gap-1.5 text-sm font-bold text-accent-text hover:underline"
+                    className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-bold text-accent-text hover:underline"
                   >
                     <span>Explore matching equipment</span>
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -59,7 +59,7 @@ export function TrainWorkforcePage() {
             ))}
           </div>
 
-          <div className="mt-10 rounded-2xl border border-[#fcb80b]/35 bg-[#191b1d] p-5 text-ink sm:mt-12 sm:p-8">
+          <div className="mt-8 rounded-2xl border border-[#fcb80b]/35 bg-[#191b1d] p-5 text-ink sm:mt-12 sm:p-8">
             <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
               <div className="min-w-0 space-y-3">
                 <h2 className="font-display text-2xl font-black text-ink">

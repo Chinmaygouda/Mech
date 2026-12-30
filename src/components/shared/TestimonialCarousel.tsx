@@ -121,7 +121,7 @@ export function TestimonialCarousel({
             type="button"
             onClick={() => scrollToSlide(currentIndex - 1, true)}
             aria-label="Previous testimonial"
-            className="flex h-11 w-11 items-center justify-center rounded-lg border border-border-strong bg-surface text-ink transition-colors hover:border-accent hover:text-accent-text touch-manipulation"
+            className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg border border-border-strong bg-surface text-ink transition-colors hover:border-accent hover:text-accent-text touch-manipulation"
           >
             <ChevronLeft className="h-5 w-5" aria-hidden="true" />
           </button>
@@ -129,7 +129,7 @@ export function TestimonialCarousel({
             type="button"
             onClick={() => scrollToSlide(currentIndex + 1, true)}
             aria-label="Next testimonial"
-            className="flex h-11 w-11 items-center justify-center rounded-lg border border-border-strong bg-surface text-ink transition-colors hover:border-accent hover:text-accent-text touch-manipulation"
+            className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg border border-border-strong bg-surface text-ink transition-colors hover:border-accent hover:text-accent-text touch-manipulation"
           >
             <ChevronRight className="h-5 w-5" aria-hidden="true" />
           </button>
@@ -137,7 +137,7 @@ export function TestimonialCarousel({
             type="button"
             onClick={() => setAutoPaused((p) => !p)}
             aria-label={autoPaused ? 'Play testimonial rotation' : 'Pause testimonial rotation'}
-            className="inline-flex h-11 items-center gap-1.5 rounded-lg border border-border-strong bg-surface px-3 text-xs font-semibold text-ink-muted transition-colors hover:border-accent hover:text-ink touch-manipulation"
+            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-border-strong bg-surface px-3 text-xs font-semibold text-ink-muted transition-colors hover:border-accent hover:text-ink touch-manipulation"
           >
             {autoPaused ? (
               <>
@@ -207,7 +207,7 @@ export function TestimonialCarousel({
       </p>
 
       {/* Slide markers */}
-      <nav aria-label="Choose a testimonial slide" className="mt-3 flex flex-wrap items-center justify-center gap-1.5 sm:mt-4 sm:gap-2">
+      <nav aria-label="Choose a testimonial slide" className="mt-2 flex flex-wrap items-center justify-center gap-1 sm:mt-4 sm:gap-2">
         {items.map((item, idx) => {
           const active = idx === currentIndex;
           return (
@@ -217,7 +217,7 @@ export function TestimonialCarousel({
               onClick={() => scrollToSlide(idx, true)}
               aria-current={active ? 'true' : undefined}
               aria-label={`View quote from ${item.company} (slide ${idx + 1} of ${items.length})`}
-              className="flex min-h-[36px] min-w-[28px] items-center justify-center p-1 touch-manipulation"
+              className="flex min-h-[44px] min-w-[32px] items-center justify-center p-1 touch-manipulation sm:min-h-[36px] sm:min-w-[28px]"
             >
               <span
                 className={`block rounded-full transition-all ${

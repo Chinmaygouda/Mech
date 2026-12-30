@@ -1,5 +1,6 @@
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { ArrowRight, CheckCircle2, Download } from 'lucide-react';
+import { ArrowRight, CheckCircle2, ChevronDown, ChevronLeft, ChevronRight, Download } from 'lucide-react';
 import { PageHero } from '../components/shared/PageHero';
 import { SkeletonImage } from '../components/ui/SkeletonImage';
 import { getProductCategoryBySlug, PRODUCT_CATEGORIES } from '../data/productsData';
@@ -10,6 +11,85 @@ export function ProductCategoryPage() {
   const { slug } = useParams<{ slug: string }>();
   const category = getProductCategoryBySlug(slug);
   usePageMeta(getProductCategoryMeta(slug));
+
+  const introRef = useRef<HTMLParagraphElement | null>(null);
+  const jumpNavRef = useRef<HTMLElement | null>(null);
+  const [overviewExpanded, setOverviewExpanded] = useState(false);
+  const [introTruncated, setIntroTruncated] = useState(false);
+  const [canScrollJumpLeft, setCanScrollJumpLeft] = useState(false);
+  const [canScrollJumpRight, setCanScrollJumpRight] = useState(false);
+
+  const updateJumpScrollState = useCallback(() => {
+    const nav = jumpNavRef.current;
+    if (!nav) {
+      setCanScrollJumpLeft(false);
+      setCanScrollJumpRight(false);
+      return;
+    }
+    const maxScroll = nav.scrollWidth - nav.clientWidth;
+    if (maxScroll <= 2) {
+      setCanScrollJumpLeft(false);
+      setCanScrollJumpRight(false);
+      return;
+    }
+    setCanScrollJumpLeft(nav.scrollLeft > 4);
+    setCanScrollJumpRight(nav.scrollLeft < maxScroll - 4);
+  }, []);
+
+  useEffect(() => {
+    setOverviewExpanded(false);
+    if (jumpNavRef.current) {
+      jumpNavRef.current.scrollTo({ left: 0 });
+    }
+  }, [slug]);
+
+  useEffect(() => {
+    if (overviewExpanded) return;
+    const el = introRef.current;
+    if (!el) return;
+    const checkOverflow = () => {
+      setIntroTruncated(el.scrollHeight > el.clientHeight + 2);
+    };
+    checkOverflow();
+    let observer: ResizeObserver | null = null;
+    if (typeof ResizeObserver !== 'undefined') {
+      observer = new ResizeObserver(checkOverflow);
+      observer.observe(el);
+    }
+    window.addEventListener('resize', checkOverflow);
+    return () => {
+      observer?.disconnect();
+      window.removeEventListener('resize', checkOverflow);
+    };
+  }, [slug, category?.intro, overviewExpanded]);
+
+  useEffect(() => {
+    const nav = jumpNavRef.current;
+    updateJumpScrollState();
+    let observer: ResizeObserver | null = null;
+    if (nav && typeof ResizeObserver !== 'undefined') {
+      observer = new ResizeObserver(updateJumpScrollState);
+      observer.observe(nav);
+    }
+    window.addEventListener('resize', updateJumpScrollState);
+    if (nav) {
+      nav.addEventListener('scroll', updateJumpScrollState, { passive: true });
+    }
+    return () => {
+      observer?.disconnect();
+      window.removeEventListener('resize', updateJumpScrollState);
+      if (nav) {
+        nav.removeEventListener('scroll', updateJumpScrollState);
+      }
+    };
+  }, [slug, category?.items.length, category?.ledLightsSection, updateJumpScrollState]);
+
+  const scrollJumpNav = (direction: 'left' | 'right') => {
+    const nav = jumpNavRef.current;
+    if (!nav) return;
+    const delta = direction === 'right' ? 220 : -220;
+    nav.scrollBy({ left: delta, behavior: 'smooth' });
+  };
 
   if (!category) {
     return (
@@ -23,7 +103,7 @@ export function ProductCategoryPage() {
             <Link
               key={cat.slug}
               to={`/products/${cat.slug}`}
-              className="rounded-lg bg-accent px-4 py-2 text-sm font-bold text-accent-ink hover:bg-accent-hover"
+              className="inline-flex min-h-[44px] items-center rounded-lg bg-accent px-4 py-2 text-sm font-bold text-accent-ink hover:bg-accent-hover"
             >
               {cat.title}
             </Link>
@@ -47,44 +127,109 @@ export function ProductCategoryPage() {
       />
 
       {/* Intro statement + horizontal scrollable quick-jump strip */}
-      <section className="border-b border-border bg-canvas py-9 sm:py-12">
-        <div className="mx-auto max-w-7xl space-y-6 px-4 sm:px-6 lg:px-8">
-          <p className="max-w-4xl border-l-2 border-[#fcb80b] pl-4 text-sm leading-relaxed text-ink-secondary sm:pl-5 sm:text-lg">
-            {category.intro}
-          </p>
+      <section className="border-b border-border bg-canvas py-6 sm:py-12">
+        <div className="mx-auto max-w-7xl space-y-4 px-4 sm:space-y-6 sm:px-6 lg:px-8">
+          <div className="space-y-2">
+            <p
+              id="category-overview-text"
+              ref={introRef}
+              className={`max-w-4xl border-l-2 border-[#fcb80b] pl-4 text-sm leading-relaxed text-ink-secondary sm:pl-5 sm:text-lg ${
+                overviewExpanded ? '' : 'line-clamp-3 sm:line-clamp-none'
+              }`}
+            >
+              {category.intro}
+            </p>
+            {(introTruncated || overviewExpanded) && (
+              <button
+                type="button"
+                onClick={() => setOverviewExpanded((prev) => !prev)}
+                aria-expanded={overviewExpanded}
+                aria-controls="category-overview-text"
+                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-border-strong bg-surface px-3.5 py-2 text-xs font-bold text-[#fcb80b] transition-colors hover:border-[#fcb80b] sm:hidden touch-manipulation"
+              >
+                <span>{overviewExpanded ? 'Show less' : 'Read full overview'}</span>
+                <ChevronDown
+                  className={`h-4 w-4 transition-transform duration-200 ${overviewExpanded ? 'rotate-180' : ''}`}
+                  aria-hidden="true"
+                />
+              </button>
+            )}
+          </div>
 
           {(category.items.length > 1 || Boolean(category.ledLightsSection)) && (
-            <nav aria-label="Jump to system" className="flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:flex-wrap sm:overflow-visible sm:pb-0">
-              {category.items.map((item, idx) => (
-                <a
-                  key={item.id}
-                  href={`#${item.id}`}
-                  className="inline-flex min-h-[40px] shrink-0 items-center gap-2 rounded-lg border border-border-strong bg-surface px-3.5 py-2 text-xs font-semibold text-ink transition-colors hover:border-[#fcb80b] hover:text-[#fcb80b]"
+            <div className="space-y-2">
+              <div className="flex items-center justify-between gap-2 sm:hidden">
+                <span className="text-xs font-semibold uppercase tracking-wider text-ink-muted">
+                  Jump to system
+                </span>
+                {(canScrollJumpLeft || canScrollJumpRight) && (
+                  <div className="flex items-center gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() => scrollJumpNav('left')}
+                      disabled={!canScrollJumpLeft}
+                      aria-label="Scroll system tabs left"
+                      className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg border border-border-strong bg-surface text-ink transition-colors hover:border-[#fcb80b] hover:text-[#fcb80b] disabled:cursor-not-allowed disabled:opacity-40 touch-manipulation"
+                    >
+                      <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => scrollJumpNav('right')}
+                      disabled={!canScrollJumpRight}
+                      aria-label="Scroll system tabs right"
+                      className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg border border-border-strong bg-surface text-ink transition-colors hover:border-[#fcb80b] hover:text-[#fcb80b] disabled:cursor-not-allowed disabled:opacity-40 touch-manipulation"
+                    >
+                      <ChevronRight className="h-4 w-4" aria-hidden="true" />
+                    </button>
+                  </div>
+                )}
+              </div>
+
+              <div className="relative">
+                <nav
+                  ref={jumpNavRef}
+                  aria-label="Jump to system"
+                  className="flex gap-2 overflow-x-auto pb-1 pr-6 [overscroll-behavior-x:contain] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:flex-wrap sm:overflow-visible sm:pb-0 sm:pr-0"
                 >
-                  <span className="font-mono text-[11px] font-bold text-[#fcb80b] tabular-nums">
-                    0{idx + 1}
-                  </span>
-                  <span className="whitespace-nowrap">{item.title}</span>
-                </a>
-              ))}
-              {category.ledLightsSection && (
-                <a
-                  href="#high-speed-led-lights"
-                  className="inline-flex min-h-[40px] shrink-0 items-center gap-2 rounded-lg border border-[#fcb80b]/45 bg-[#fcb80b]/10 px-3.5 py-2 text-xs font-bold text-[#fcb80b] transition-colors hover:bg-[#fcb80b] hover:text-[#111111]"
-                >
-                  <span className="font-mono text-[11px] font-bold tabular-nums">
-                    0{category.items.length + 1}
-                  </span>
-                  <span className="whitespace-nowrap">High-Speed LED Lights</span>
-                </a>
-              )}
-            </nav>
+                  {category.items.map((item, idx) => (
+                    <a
+                      key={item.id}
+                      href={`#${item.id}`}
+                      className="inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-lg border border-border-strong bg-surface px-3.5 py-2 text-xs font-semibold text-ink transition-colors hover:border-[#fcb80b] hover:text-[#fcb80b]"
+                    >
+                      <span className="font-mono text-xs font-bold text-[#fcb80b] tabular-nums">
+                        0{idx + 1}
+                      </span>
+                      <span className="whitespace-nowrap">{item.title}</span>
+                    </a>
+                  ))}
+                  {category.ledLightsSection && (
+                    <a
+                      href="#high-speed-led-lights"
+                      className="inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-lg border border-[#fcb80b]/45 bg-[#fcb80b]/10 px-3.5 py-2 text-xs font-bold text-[#fcb80b] transition-colors hover:bg-[#fcb80b] hover:text-[#111111]"
+                    >
+                      <span className="font-mono text-xs font-bold tabular-nums">
+                        0{category.items.length + 1}
+                      </span>
+                      <span className="whitespace-nowrap">High-Speed LED Lights</span>
+                    </a>
+                  )}
+                </nav>
+                {canScrollJumpRight && (
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-y-0 right-0 w-8 bg-gradient-to-l from-canvas to-transparent sm:hidden"
+                  />
+                )}
+              </div>
+            </div>
           )}
         </div>
       </section>
 
       {/* Product Cards Grid */}
-      <section className="border-b border-border bg-surface py-11 sm:py-16">
+      <section className="border-b border-border bg-surface py-8 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div
             className={`grid grid-cols-1 gap-6 ${
@@ -193,7 +338,7 @@ export function ProductCategoryPage() {
                           target="_blank"
                           rel="noopener noreferrer"
                           download
-                          className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-lg bg-[#fcb80b] px-4 py-2 text-xs font-bold text-[#111111] transition-colors hover:bg-[#fcb900] sm:text-sm"
+                          className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-[#fcb80b] px-4 py-2 text-xs font-bold text-[#111111] transition-colors hover:bg-[#fcb900] sm:text-sm"
                         >
                           <Download className="h-4 w-4" aria-hidden="true" />
                           <span>{item.brochureLabel || 'Download Brochure'}</span>
@@ -203,7 +348,7 @@ export function ProductCategoryPage() {
                       {item.projectSlug && (
                         <Link
                           to={`/projects/${item.projectSlug}`}
-                          className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-lg border border-border-strong bg-surface px-4 py-2 text-xs font-bold text-ink transition-colors hover:border-[#fcb80b] hover:text-[#fcb80b] sm:text-sm"
+                          className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg border border-border-strong bg-surface px-4 py-2 text-xs font-bold text-ink transition-colors hover:border-[#fcb80b] hover:text-[#fcb80b] sm:text-sm"
                         >
                           <span>Project brief</span>
                           <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -212,7 +357,7 @@ export function ProductCategoryPage() {
 
                       <Link
                         to="/contact"
-                        className={`inline-flex min-h-[42px] items-center justify-center gap-2 rounded-lg px-4 py-2 text-xs font-bold transition-colors sm:text-sm ${
+                        className={`inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg px-4 py-2 text-xs font-bold transition-colors sm:text-sm ${
                           item.brochurePdf
                             ? 'border border-border-strong text-ink-muted hover:border-[#fcb80b] hover:text-ink'
                             : 'bg-[#fcb80b] text-[#111111] hover:bg-[#fcb900]'
@@ -280,7 +425,7 @@ export function ProductCategoryPage() {
                         target="_blank"
                         rel="noopener noreferrer"
                         download
-                        className="inline-flex min-h-[40px] shrink-0 items-center gap-1.5 rounded-lg bg-[#fcb80b] px-3 py-1.5 text-xs font-bold text-[#111111] hover:bg-[#fcb900]"
+                        className="inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-lg bg-[#fcb80b] px-3 py-1.5 text-xs font-bold text-[#111111] hover:bg-[#fcb900]"
                       >
                         <Download className="h-3.5 w-3.5" aria-hidden="true" />
                         <span>Brochure PDF</span>
@@ -341,7 +486,7 @@ export function ProductCategoryPage() {
                             target="_blank"
                             rel="noopener noreferrer"
                             download
-                            className="inline-flex min-h-[38px] items-center gap-1 rounded-md bg-accent px-3 py-1.5 text-xs font-bold text-accent-ink hover:bg-accent-hover"
+                            className="inline-flex min-h-[44px] items-center gap-1 rounded-md bg-accent px-3 py-1.5 text-xs font-bold text-accent-ink hover:bg-accent-hover"
                           >
                             <Download className="h-3.5 w-3.5" aria-hidden="true" />
                             <span>PDF</span>

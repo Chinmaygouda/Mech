@@ -76,14 +76,14 @@ export function ProductsOverviewPage() {
                 <Link
                   key={proj.slug}
                   to={`/projects/${proj.slug}`}
-                  className="group flex min-w-0 flex-col justify-between rounded-xl border border-border bg-surface p-3.5 transition-colors duration-200 hover:border-accent sm:p-4"
+                  className="group flex min-h-[44px] min-w-0 flex-col justify-between rounded-xl border border-border bg-surface p-3.5 transition-colors duration-200 hover:border-accent sm:p-4"
                 >
                   <div>
-                    <div className="truncate text-[10.5px] font-semibold text-accent-text sm:text-xs">{proj.categoryLabel}</div>
+                    <div className="truncate text-xs font-semibold text-accent-text">{proj.categoryLabel}</div>
                     <h3 className="mt-1 font-display text-sm font-bold leading-snug text-ink group-hover:text-accent-text sm:text-base">
                       {proj.title}
                     </h3>
-                    <p className="mt-1.5 text-[11.5px] text-ink-muted line-clamp-2 sm:text-xs">{proj.shortDescription}</p>
+                    <p className="mt-1.5 text-xs leading-relaxed text-ink-muted line-clamp-2">{proj.shortDescription}</p>
                   </div>
                 </Link>
               ))}
